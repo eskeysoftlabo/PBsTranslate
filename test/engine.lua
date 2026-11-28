@@ -12,6 +12,7 @@ ENGINE_FILES = {
 	"Tokenizer.lua",
 	"Grammar.lua",
 	"Semantic.lua",
+	"ChatEngine.lua",
 	"Syntax.lua",
 	"SyntaxGen.lua",
 	"dict/Core.lua",
