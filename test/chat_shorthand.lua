@@ -23,6 +23,10 @@ local cases = {
 	{ "wts motif 50k pst", "スタイルを50kで売りたいです、ささやいてください" },
 	{ "wtb 200 dreugh wax cod", "ドレウグのワックス×200を代金引換で買いたいです" },
 	{ "pc on this pls", "これの相場を教えてください" },
+	{ "pc this", "これの相場を教えてください" },
+	{ "pc dreugh wax", "ドレウグのワックスの相場を教えてください" },
+	{ "pc on kuta", "クタの相場を教えてください" },
+	{ "price check on rosin", "ロジンの相場を教えてください" },
 	{ "cod me 10k", "10kの代金引換で送ってください" },
 	{ "free to good home", "大事にしてくれる人に無料で譲ります" },
 
@@ -33,6 +37,10 @@ local cases = {
 	{ "afk 2m", "2分ほど離席します" },
 	{ "gtg soon sry", "もうすぐ行かないと、ごめんなさい" },
 	{ "back, sry for wait", "戻りました、お待たせしてごめんなさい" },
+	{ "back sry for wait", "戻りました、お待たせしてごめんなさい" },
+	{ "back soon", "すぐ戻ります" },
+	{ "back up pls", "下がってください" },
+	{ "back off", "下がってください" },
 	{ "ready when u r", "あなたが準備できたらこちらも準備OKです" },
 	{ "pulling in 3", "あと3秒で釣ります" },
 	{ "all to roe now", "今すぐ全員ローベック砦へ" },
@@ -108,6 +116,22 @@ for _, cyro in ipairs({ false, true }) do
 			local got, stats = T.Translate(input)
 			check(got == want and stats.unknown == 0,
 				string.format("[%s] %s -> %s (want %s, unknown=%d)", tostring(cyro), input, got, want, stats.unknown))
+		end
+	end
+end
+
+-- Ordinary lines the frames must not claim: "pc" the computer, "back" the direction.
+local plain = {
+	"pc is better than ps5", "pc players are here", "pc players", "pc or console?", "pc version",
+	"pc on the build is better", "back me up", "back left", "back to roe", "back off the boss",
+}
+for _, cyro in ipairs({ false, true }) do
+	T.SetCyrodiilPriority(cyro)
+	for _, line in ipairs(plain) do
+		for _, input in ipairs({ line, string.upper(line), (line:gsub("%f[%a]%a", string.upper)) }) do
+			local got = T.Translate(input)
+			check(not got:find("相場", 1, true) and not got:find("戻りました", 1, true),
+				string.format("[%s] left alone: %s -> %s", tostring(cyro), input, got))
 		end
 	end
 end
