@@ -58,7 +58,13 @@ L.CO = { ["and"] = "and", but = "but", ["or"] = "or", so = "so", ["then"] = "the
 L.SUB = {
 	["if"] = "if", unless = "unless", when = "when", ["while"] = "while", ["until"] = "until",
 	because = "because", since = "since", although = "although", though = "although",
-	after = "after", before = "before", once = "when", whenever = "whenever",
+	["even if"] = "even_if", ["even though"] = "even_though", ["even when"] = "even_when",
+	["whether or not"] = "whether_or_not", ["as long as"] = "as_long_as", ["so long as"] = "as_long_as", ["as soon as"] = "as_soon_as", ["in case"] = "in_case",
+	["now that"] = "now_that", ["seeing that"] = "because",
+	["as if"] = "as_if", ["as though"] = "as_if", ["so that"] = "so_that", ["by the time"] = "by_the_time",
+	supposing = "supposing", assuming = "supposing", ["provided that"] = "provided_that",
+	["right after"] = "right_after", ["right before"] = "right_before", ["right when"] = "right_when", ["right as"] = "right_when",
+	after = "after", before = "before", once = "when", whenever = "whenever", wherever = "wherever", ["every time"] = "whenever", ["every single time"] = "whenever",
 }
 -- Subordinators that are also prepositions: a clause only follows them if a subject does.
 L.SUB_PREP = { after = true, before = true, since = true, ["until"] = true, ["while"] = false }
@@ -72,6 +78,13 @@ L.REPORT = {
 	doubt = true, expect = true, imagine = true, assume = true, learn = true, find = true,
 	agree = true, insist = true, suggest = true, warn = true, promise = true, show = true,
 	see = true, ask = true, check = true, decide = true, worry = true, bet2 = true, ["make sure"] = true,
+	["figure out"] = true, ["find out"] = true, ["look into"] = true, care = true,
+}
+-- Verbs that can take a person object AND a that-clause ("tell me [that] you're ready").
+-- Other REPORT verbs ("remember", "find", "forget") do not take NP + that-clause, so "the set he recommended" is a relative clause.
+L.OBJ_THAT = {
+	tell = true, warn = true, remind = true, promise = true, show = true, teach = true,
+	ask = true, inform = true, assure = true, convince = true,
 }
 -- ... and those that take "to + verb": "I want to go".
 L.TO_VERB = {
@@ -81,6 +94,7 @@ L.TO_VERB = {
 	afford = "afford", refuse = "refuse", offer = "offer", agree = "agree", promise = "promise",
 	expect = "expect", intend = "plan", learn = "learn", choose = "decide", seem = "seem",
 	appear = "seem", happen = "happen", used = "usedto",
+	tend = "tend", fail = "fail", pretend = "pretend", hesitate = "hesitate", mean = "intend",
 	ask = "ask", tell = "tell", order = "tell", allow = "allow", invite = "tell", remind = "tell",
 	help = "help", ["get"] = "get", ["come"] = "come", ["go"] = "goto",
 }
@@ -90,7 +104,7 @@ L.GERUND = {
 	continue = "continue", avoid = "avoid", mind = "mind", practice = "practice", quit = "stop",
 	love = "like", like = "like", hate = "hate", try = "try", remember = "remember", forget = "forget",
 	["go"] = "go", suggest = "suggest", consider = "consider", risk = "risk", miss = "miss", imagine = "imagine",
-	recommend = "recommend",
+	recommend = "recommend", ["end up"] = "endup", help = "help",
 }
 -- Linking verbs: followed by an adjective or a noun, not an object.
 L.LINK = {
@@ -102,7 +116,7 @@ L.LINK = {
 L.DITRANS = {
 	give = true, show = true, tell = true, send = true, teach = true, offer = true, bring = true,
 	buy = true, sell = true, pay = true, owe = true, lend = true, hand = true, pass = true,
-	make = true, get = true, find = true, cook = true, ask = true, grant = true, throw = true,
+	make = true, get = true, find = true, cook = true, ask = true, grant = true, throw = true, cost = true,
 }
 -- A verb, an object, then a bare verb: "let me know", "help me find".
 L.CAUSE_BARE = { let = true, make = true, help = true, have = true, see = true, hear = true, watch = true }
@@ -120,11 +134,13 @@ L.TIME_ADV = {
 L.ASPECT_ADV = {
 	already = true, still = true, yet = true, always = true, never = true, usually = true, often = true,
 	sometimes = true, just = true, ever = true, finally = true, almost = true, again = true, also = true,
-	too = true, only = true, even = true, soon = true, probably = true, maybe = true, really = true,
+	too = true, only = true, even = true, soon = true, probably = true, maybe = true, possibly = true, really = true,
 	actually = true, definitely = true, totally = true, completely = true, simply = true, certainly = true,
 	obviously = true, basically = true, seriously = true, honestly = true, apparently = true,
 	eventually = true, immediately = true, quickly = true, slowly = true, easily = true, all = true, both = true,
+	rarely = true, seldom = true, ["hardly ever"] = true, scarcely = true, barely = true,
 }
+L.SEMI_NEG_ADV = { rarely = true, seldom = true, ["hardly ever"] = true, scarcely = true, ["barely even"] = true, ["by no means"] = true }
 -- Degree words: they modify an adjective or an adverb, not a verb.
 L.DEGREE = {
 	very = true, so = true, too = true, quite = true, pretty = true, really = true, extremely = true,
@@ -136,7 +152,7 @@ L.DEGREE = {
 L.PRE_ONLY = {
 	just = true, already = true, still = true, always = true, never = true, usually = true, often = true,
 	sometimes = true, even = true, only = true, really = true, actually = true, definitely = true,
-	probably = true, maybe = true, simply = true, basically = true, finally = true, almost = true,
+	probably = true, maybe = true, possibly = true, simply = true, basically = true, finally = true, almost = true,
 	ever = true, totally = true, completely = true, certainly = true, obviously = true,
 }
 L.SENTENCE_ADV = {
@@ -275,22 +291,45 @@ function S.Readings(item)
 	if L.ART[w] then out[#out + 1] = Reading("ART", item, { art = L.ART[w], pref = 3 }) end
 	if w == "to" then out[#out + 1] = Reading("TO", item, { pref = 2 }) end
 	if w == "that" then out[#out + 1] = Reading("THAT", item, { pref = 2 }) end
-	if w == "let's" then out[#out + 1] = Reading("LETS", item, { pref = 3 }) end
+	if w == "let's" then
+		out[#out + 1] = Reading("LETS", item, { pref = 3 })
+		if item.orig and item.orig:lower() == "lets" then
+			out[#out + 1] = Reading("V", item, { entry = { pos = "v", ja = "させる", class = "1" }, base = "let", infl = "third", pref = 2 })
+		end
+	end
+	if w == "keeps" then
+		out[#out + 1] = Reading("V", item, { entry = { pos = "v", ja = "取っておく", class = "5" }, base = "keep", infl = "third", pref = 2 })
+	end
 	if w == "let" then
 		out[#out + 1] = Reading("LET", item, { pref = 1 })
 		out[#out + 1] = Reading("V", item, { entry = { pos = "v", ja = "させる", class = "1" }, base = "let", pref = 2 })
 	end
 	if w == "there" then out[#out + 1] = Reading("THERE", item, { pref = 1 }) end
 	if w == "'s" then out[#out + 1] = Reading("POSS", item, { pref = 3 }) end
-	if w == "before" then out[#out + 1] = Reading("ADV", item, { entry = { pos = "adv", ja = "以前", time = true }, pref = 0 }) end
+	if w == "before" then
+		out[#out + 1] = Reading("ADV", item, { entry = { pos = "adv", ja = "以前", time = true }, pref = 0 })
+		out[#out + 1] = Reading("PREP", item, { entry = { pos = "prep", ja = "の前に" }, pref = 1 })
+	end
+	if w == "after" then
+		out[#out + 1] = Reading("PREP", item, { entry = { pos = "prep", ja = "の後で" }, pref = 1 })
+	end
 	if w == "better" then out[#out + 1] = Reading("ADV", item, { entry = { pos = "adv", ja = "もっとうまく" }, pref = 0 }) end
 	if w == "all" then out[#out + 1] = Reading("ADV", item, { entry = { pos = "adv", ja = "みんな" }, pref = 0 }) end
 	if w == "both" then out[#out + 1] = Reading("ADV", item, { entry = { pos = "adv", ja = "二人とも" }, pref = 0 }) end
+	if w == "back up" and not (T.userLexicon and T.userLexicon["back up"]) then
+		out[#out + 1] = Reading("ADV", item, { entry = { pos = "adv", ja = "復旧している" }, pref = 0 })
+	end
+	if w == "worth" and not (T.userLexicon and T.userLexicon.worth) then
+		out[#out + 1] = Reading("ADJ", item, { entry = { pos = "a", ja = "価値がある", class = "worth" }, pref = 3 })
+	end
 	if w == "of" then out[#out + 1] = Reading("OF", item, { pref = 3 }) end
-	if w == "as" then out[#out + 1] = Reading("AS", item, { pref = 3 }) end
+	if w == "as" then
+		out[#out + 1] = Reading("AS", item, { pref = 3 })
+		out[#out + 1] = Reading("PREP", item, { entry = { pos = "prep", ja = "として" }, pref = 0 })
+	end
 	if w == "than" then out[#out + 1] = Reading("THAN", item, { pref = 3 }) end
 	if L.CO[w] and not item.phrase then out[#out + 1] = Reading("CONJ", item, { conj = L.CO[w], kind = "co", pref = 2 }) end
-	if L.SUB[w] and not item.phrase then out[#out + 1] = Reading("CONJ", item, { conj = L.SUB[w], kind = "sub", pref = 2 }) end
+	if L.SUB[w] and (not item.phrase or (entry and (entry.pos == "conj" or (entry.alts and entry.alts.conj)))) then out[#out + 1] = Reading("CONJ", item, { conj = L.SUB[w], kind = "sub", pref = 2 }) end
 
 	-- dictionary readings
 	local function FromEntry(e, primary)
@@ -305,7 +344,8 @@ function S.Readings(item)
 		elseif pos == "det" then
 			out[#out + 1] = Reading("DET", item, { entry = e, pref = pref })
 		elseif pos == "a" then
-			out[#out + 1] = Reading("ADJ", item, { entry = e, infl = infl, pref = pref })
+			local adjPref = (w == "still" and e.ja == "静か") and -2 or pref
+			out[#out + 1] = Reading("ADJ", item, { entry = e, infl = infl, pref = adjPref })
 			if infl == "adverb" then
 				out[#out + 1] = Reading("ADV", item, { entry = { pos = "adv", ja = AdverbOf(e) }, adjective = e, pref = pref + 1 })
 			end
@@ -336,6 +376,27 @@ function S.Readings(item)
 	end
 	if entry then
 		FromEntry(entry, true)
+		-- Invariant past/present verbs ("let", "hit", "put", "cut", "set", "hurt", "cost", "shut", "quit"):
+		-- add a past reading alongside the bare reading so "he let me", "I panicked and hit ..." read as past.
+		if item.infl == nil and not item.phrase and entry.pos == "v"
+			and T.irregular and T.irregular[w] and T.irregular[w].base == w and T.irregular[w].inflection == "past" then
+			out[#out + 1] = Reading("V", item, { entry = entry, infl = "past", base = w, pref = 2 })
+		end
+		-- "done": stored as a state ("is done"), and also the past participle of "do" ("never done this")
+		if item.infl == nil and not item.phrase and w == "done" then
+			local doEntry = T.As(T.Exact("do"), "v") or { pos = "v", ja = "する", class = "s", particle = "を" }
+			out[#out + 1] = Reading("V", item, { entry = doEntry, infl = "past", base = "do", pref = 1, extraPast = true })
+		end
+		-- Exact or inflected plural nouns that are also 3rd-person singular verbs ("drops", "heals", "lives", "leaves", "loses"):
+		-- add a third-person verb reading when the singular stem is a verb in the lexicon.
+		if (item.infl == nil or item.infl == "plural") and not item.phrase and entry.pos == "n" and not (entry.alts and entry.alts.v)
+			and #w >= 4 and w:sub(-1) == "s" and w:sub(-2) ~= "ss" then
+			local stem = w:sub(1, -2)
+			local verb = T.As(T.Exact(stem), "v")
+			if verb then
+				out[#out + 1] = Reading("V", item, { entry = verb, infl = "third", base = stem, pref = 1 })
+			end
+		end
 		-- "finished", "closed": stored as a state ("is finished"), but "I finished it" is the past of the verb
 		if item.infl == nil and not item.phrase and entry.pos == "v" and #w > 4 and w:sub(-2) == "ed" then
 			local ja = entry.ja or ""
@@ -349,6 +410,19 @@ function S.Readings(item)
 						out[#out + 1] = Reading("V", item, { entry = stem, infl = "past", base = candidate, pref = 1, extraPast = true })
 						break
 					end
+				end
+			end
+		end
+		-- "buying", "selling": exact -ing verb entries stored as state ("買っている") also have a gerund/participle reading
+		if item.infl == nil and not item.phrase and entry.pos == "v" and #w > 4 and w:sub(-3) == "ing" then
+			local stem = w:sub(1, -4)
+			local cands = { stem, stem .. "e" }
+			if #stem >= 3 and stem:sub(-1) == stem:sub(-2, -2) then cands[#cands + 1] = stem:sub(1, -2) end
+			for _, candidate in ipairs(cands) do
+				local baseVerb = T.As(T.Exact(candidate), "v")
+				if baseVerb then
+					out[#out + 1] = Reading("V", item, { entry = baseVerb, infl = "ing", base = candidate, pref = 2 })
+					break
 				end
 			end
 		end
@@ -387,7 +461,12 @@ function S.Readings(item)
 			local order = {}
 			for pos in pairs(entry.alts) do order[#order + 1] = pos end
 			table.sort(order)
-			for _, pos in ipairs(order) do FromEntry(entry.alts[pos], false) end
+			for _, pos in ipairs(order) do
+				-- Inflected past-tense verbs ("pulled", "queued", "buffed") are never nouns.
+				if not (pos == "n" and item.infl == "past") then
+					FromEntry(entry.alts[pos], false)
+				end
+			end
 		end
 	end
 
@@ -508,8 +587,18 @@ function P:NumberAt(i)
 	return nil
 end
 
+local NO_ATTR_ADJS = { ["全体"] = true, ["メイン"] = true, ["即時"] = true, ["未収集"] = true, ["スロット用"] = true, ["現在"] = true, ["無料"] = true, ["二倍"] = true, ["3倍"] = true, ["一つ"] = true, ["近接"] = true, ["遠隔"] = true, ["初心者向け"] = true, ["ソロ向け"] = true, ["最小"] = true, ["最低"] = true, ["最大"] = true, ["お気に入り"] = true, ["最終"] = true, ["盗品"] = true }
 local function AttributiveAdjective(entry, infl, degreePrefix)
-	local word = entry.class == "na" and (entry.ja .. "な") or entry.ja
+	local word
+	if entry.ja == "同じ" then
+		word = "同じ"
+	elseif entry.class == "na" and NO_ATTR_ADJS[entry.ja] then
+		word = entry.ja .. "の"
+	elseif entry.class == "na" then
+		word = entry.ja .. "な"
+	else
+		word = entry.ja
+	end
 	if infl == "comparative" then word = "もっと" .. word
 	elseif infl == "superlative" then word = "一番" .. word end
 	return (degreePrefix or "") .. word
@@ -540,6 +629,41 @@ function P:PreModifiers(i)
 			info.approx = "約"
 			info.score = info.score + 0.4
 			k = k + 1
+		elseif w == "at least" and not info.approx and (self:NumberAt(k + 1) or self:StartsNoun(k + 1)) then
+			info.approx = "少なくとも"
+			info.score = info.score + 0.5
+			k = k + 1
+		elseif w == "at most" and not info.approx and (self:NumberAt(k + 1) or self:StartsNoun(k + 1)) then
+			info.approx = "最大"
+			info.score = info.score + 0.5
+			k = k + 1
+		elseif (w == "more" or w == "less" or w == "fewer") and self:W(k + 1) == "than" and not info.numSuffix
+			and self:NumberAt(k + 2) and self:StartsNoun(k + 3) then
+			info.numSuffix = w == "more" and "以上" or "未満"
+			info.score = info.score + 0.8
+			k = k + 2
+		elseif (w == "over" or w == "under") and not info.numSuffix
+			and self:NumberAt(k + 1) and self:StartsNoun(k + 2) then
+			info.numSuffix = w == "over" and "以上" or "未満"
+			info.score = info.score + 0.8
+			k = k + 1
+		elseif w == "close to" and not info.numSuffix
+			and self:NumberAt(k + 1) and self:StartsNoun(k + 2) then
+			info.numSuffix = "近く"
+			info.score = info.score + 0.8
+			k = k + 1
+		elseif w == "every" and self:NumberAt(k + 1) and self:StartsNoun(k + 2) and not info.number then
+			-- "every 30 seconds": 30秒ごとに
+			info.everyNum = true
+			info.number = self:NumberAt(k + 1)
+			info.score = info.score + 0.8
+			k = k + 2
+		elseif (L.ORDINAL[w or ""] or w == "last" or w == "next") and self:NumberAt(k + 1) and self:StartsNoun(k + 2) and not info.number then
+			-- "the first two bosses", "the last three pulls"
+			info.ordLead = w == "first" and "最初の" or (w == "last" and "最後の" or (w == "next" and "次の" or (tostring(L.ORDINAL[w]) .. "番目の")))
+			info.number = self:NumberAt(k + 1)
+			info.score = info.score + 0.6
+			k = k + 2
 		elseif number and self:W(k + 1) == "more" and self:StartsNoun(k + 2) and not info.number then
 			-- "one more person": あと1人
 			info.number = number
@@ -566,6 +690,24 @@ function P:PreModifiers(i)
 		elseif w == "no" and nextIsNP then
 			info.neg = true
 			k = k + 1
+		elseif w == "even" and nextIsNP and not info.even then
+			info.even = true
+			k = k + 1
+		elseif w == "not" and self:W(k + 1) == "even" and self:StartsNoun(k + 2) and not info.even then
+			info.even = true
+			info.neg = true
+			k = k + 2
+		elseif w == "not" and self:W(k + 1) == "all" and self:StartsNoun(k + 2) and not info.quant then
+			info.quant = "すべての"
+			info.quantWord = "all"
+			info.neg = true
+			info.partialNeg = true
+			k = k + 2
+		elseif w == "hardly" and self:W(k + 1) == "any" and self:StartsNoun(k + 2) and not info.quant then
+			info.quant = "ほとんど"
+			info.quantWord = "any"
+			info.neg = true
+			k = k + 2
 		elseif w == "neither" and nextIsNP then
 			info.neg = true
 			info.neither = true
@@ -588,6 +730,7 @@ function P:PreModifiers(i)
 			-- some, any, every, many, a lot of, a few, ...
 			info.quant = det.entry.ja
 			info.quantWord = w
+			if w == "only" and info.art == "def" then info.onlyAfterDef = true end
 			k = k + 1
 		else
 			-- an adjective, with a degree adverb in front of it
@@ -599,7 +742,7 @@ function P:PreModifiers(i)
 				m = k + 1
 			end
 			local adj = self:Has(m, "ADJ")
-			if adj and self:StartsNoun(m + 1, true) and adj.infl ~= "adverb" then
+			if adj and adj.w ~= "still" and self:StartsNoun(m + 1, true) and adj.infl ~= "adverb" then
 				info.adjs[#info.adjs + 1] = { entry = adj.entry, infl = adj.infl or info.degree, degree = degree }
 				info.degree = nil
 				if adj.pref < 2 then info.score = info.score - 1 end
@@ -623,6 +766,7 @@ function P:StartsNoun(i, afterAdjective)
 		local item = self.items[k]
 		local w = item.kind == "word" and item.w or nil
 		if self:Has(k, "N") or self:Has(k, "UNK") then return true end
+		if afterAdjective and (w == "one" or w == "ones") then return true end
 		if item.kind == "raw" or item.kind == "num" then return true end
 		if self:Has(k, "PRON") and not afterAdjective then return true end
 		if w and L.QUANT_OF[w] and self:W(k + 1) == "of" and self:Has(k, "DET") and (self:Has(k + 2, "ART")
@@ -697,7 +841,7 @@ function P:Heads(i)
 		if item.kind == "raw" then
 			-- a link ends the run: it is a noun phrase of its own
 			if k == i then
-				heads[#heads + 1] = { stop = k + 1, ja = item.v, raw = true, entries = {} }
+				heads[#heads + 1] = { stop = k + 1, ja = item.v, raw = true, entries = {}, count = 1 }
 			end
 			break
 		elseif reading and lastWasVerbNoun then
@@ -803,30 +947,50 @@ function P:BuildNP(info, head)
 		if info.more then
 			-- "two more healers": あと2人のヒーラー
 			moreLead = "あと" .. info.number .. (animate and "人" or "つ") .. "の"
+		elseif info.everyNum then
+			ja = info.number .. ja .. "ごとに"
+		elseif head.ja == "%" then
+			ja = info.number .. "%"
 		elseif last and (last.time or last.unit or L.TIME_NOUN[head.w or ""]) then
-			ja = (info.approx or "") .. info.number .. ja
+			ja = (info.approx or "") .. info.number .. ja .. (info.numSuffix or "")
+		elseif info.numSuffix then
+			local hasUnit = info.number:find("万", 1, true) or info.number:find("億", 1, true) or info.number:match("[kKmM]$")
+			ja = info.number .. (hasUnit and "" or (animate and "人" or "つ")) .. info.numSuffix .. "の" .. ja
+			if head.w == "people" or head.w == "person" then ja = info.number .. "人" .. info.numSuffix end
 		elseif animate then
 			suffix = info.number .. "人"
 		else
 			suffix = "×" .. info.number
 		end
+	elseif info.approx then
+		moreLead = info.approx
 	elseif info.art == "indef" and last and head.w ~= "time" and #info.adjs == 0 and (last.time or L.DURATION[last.ja or ""]) and (L.DURATION[last.ja or ""] or L.TIME_NOUN[head.w or ""]) then
 		-- "a minute": 1分
 		ja = "1" .. ja
 		info.number = "1"
 	end
+	if info.ordLead then moreLead = info.ordLead .. moreLead end
 	parts[#parts + 1] = ja .. suffix
 	local text = moreLead
 	for _, p in ipairs(parts) do text = text .. p end
 	if info.neither then text = text .. "も" end
-	-- "only the guards": the guards, only
-	if quantWord == "only" then text = text .. "だけ" end
+	if info.even then text = text .. "でさえ" end
+	-- "the only thing": 唯一のもの; "only the guards": ガードだけ
+	if quantWord == "only" then
+		if info.onlyAfterDef then
+			text = "唯一の" .. text
+		else
+			text = text .. "だけ"
+		end
+	end
+	local whDetFromQuant = (quantWord == "what kind of" or quantWord == "what sort of" or quantWord == "what type of") and "what" or nil
 	return {
-		cat = "NP", ja = text, neither = info.neither, onlyNP = quantWord == "only" or nil, head = last, headJa = head.ja, plural = head.plural or (info.number and tonumber(info.number) ~= 1) or nil,
+		cat = "NP", ja = text, neither = info.neither, even = info.even, onlyNP = quantWord == "only" or nil, head = last, headJa = head.ja, plural = head.plural or (info.number and tonumber(info.number) ~= 1) or nil,
+		whDet = whDetFromQuant,
 		def = (info.art == "def") or info.poss ~= nil or info.dem ~= nil or head.name or nil,
 		indef = (info.art == "indef") or info.number ~= nil or info.quant ~= nil or nil,
 		bare = (not info.art and not info.poss and not info.dem and not info.quant and not info.number) or nil,
-		neg = info.neg, count = info.number and tonumber(info.number) or nil, animate = animate,
+		neg = info.neg, count = (not info.everyNum and info.number) and tonumber(info.number) or nil, numSuffix = info.numSuffix, animate = animate,
 		time = last and (last.time or L.DURATION[last.ja or ""] or L.TIME_NOUN[head.w or ""]) or nil, place = last and last.place or nil, unit = last and last.unit or nil,
 		enough = quantWord == "enough" or nil, tooMany = info.tooMany,
 		name = head.name, unknown = head.unknown, raw = head.raw, w = head.w, possJa = info.poss,
@@ -873,22 +1037,69 @@ function P.NPCoreRule(self, i)
 		local determiner = L.DEMONSTRATIVE[w] and self:StartsNoun(i + 1)
 		if not possessiveHer and not determiner then
 			local indefinite = L.INDEF_PRON[w] ~= nil
-			Add(res, i + 1, {
+			local baseNode = {
 				cat = "NP", ja = pron.entry.ja, pron = w, person = info.person, plural = info.plural,
 				def = not indefinite or nil, indef = indefinite or nil, neg = L.NEG_PRON[w] or nil,
 				animate = info.person ~= 3 or w == "someone" or w == "somebody" or w == "anyone" or w == "anybody"
 					or w == "everyone" or w == "everybody" or w == "nobody" or w == "no one" or w == "guys" or nil,
-				thing = info.thing, possessivePron = info.possessive,
-			}, 0.3 + pron.pref * 0.1)
+				thing = info.thing or w == "everything" or w == "something" or w == "anything" or w == "nothing" or nil,
+				possessivePron = info.possessive,
+			}
+			Add(res, i + 1, baseNode, 0.3 + pron.pref * 0.1)
+			-- "anything else", "something else", "anyone else", "someone else", "nothing else"
+			if indefinite and self:W(i + 1) == "else" then
+				local elseNode = {}
+				for k2, v2 in pairs(baseNode) do elseNode[k2] = v2 end
+				elseNode.ja = "他に" .. (pron.entry.ja or "")
+				elseNode.hasElse = true
+				Add(res, i + 2, elseNode, 0.7 + pron.pref * 0.1)
+			end
+			-- Post-modifying adjective on indefinite pronouns: "something wrong", "anything good", "nothing special"
+			if indefinite and (w == "something" or w == "anything" or w == "nothing" or w == "someone" or w == "anyone" or w == "somebody" or w == "anybody") then
+				local adjR = self:Has(i + 1, "ADJ")
+				if adjR and adjR.entry and adjR.w ~= "else" and adjR.w ~= "only" and adjR.w ~= "more" and adjR.w ~= "other" then
+					local adjNode = {}
+					for k2, v2 in pairs(baseNode) do adjNode[k2] = v2 end
+					local adjJa = AttributiveAdjective(adjR.entry, adjR.infl)
+					if w == "nothing" then
+						adjNode.ja = adjJa .. "ことは何も"
+					elseif w == "someone" or w == "anyone" or w == "somebody" or w == "anybody" then
+						adjNode.ja = "誰か" .. adjJa .. "人"
+					else
+						adjNode.ja = "何か" .. adjJa .. "こと"
+					end
+					Add(res, i + 2, adjNode, 0.8 + pron.pref * 0.1)
+				end
+			end
 		end
 	end
 
-	-- wh-words standing for a noun: who, what (which/what + noun is handled below)
-	local wh = self:Has(i, "WH")
-	if wh and w and (w == "who" or w == "what" or w == "whom" or w == "which") then
-		Add(res, i + 1, { cat = "NP", ja = wh.entry.ja, wh = w, pron = w, def = false, person = 3 }, -0.3)
+	-- "the one [who/that ...]": pronoun head
+	if w == "the" and self:W(i + 1) == "one" then
+		Add(res, i + 2, { cat = "NP", ja = "それ", def = true, w = "one" }, 0.4)
 	end
 
+	-- wh-words standing for a noun: who, what, what else, who else (which/what/whose + noun is handled below)
+	local wh = self:Has(i, "WH")
+	if wh and w and (w == "who" or w == "what" or w == "whom" or w == "which" or w == "what else" or w == "who else" or w == "which one") then
+		Add(res, i + 1, { cat = "NP", ja = wh.entry.ja, wh = w, pron = w, def = false, person = 3 }, -0.3)
+	end
+	-- "which one of these sets": これらのセットのうちどれ
+	if w == "which one" and self:Has(i + 1, "OF") then
+		for _, a in ipairs(self:NP(i + 2)) do
+			if not a.node.wh then
+				Add(res, a.stop, {
+					cat = "NP", ja = (a.node.ja or "") .. "のうちどれ", wh = "which", pron = "which",
+					def = false, person = 3,
+				}, 0.5 + a.score)
+			end
+		end
+	end
+
+	-- "5%", "80%": a percentage as one noun phrase
+	if item.kind == "num" and self.items[i + 1] and self.items[i + 1].kind == "raw" and self.items[i + 1].v == "%" then
+		Add(res, i + 2, { cat = "NP", ja = item.v .. "%", def = true, unit = true, w = "%" }, 1.2)
+	end
 	-- "that one", "these ones"
 	if w and L.DEMONSTRATIVE[w] and (self:W(i + 1) == "one" or self:W(i + 1) == "ones") then
 		local ja = ({ this = "これ", that = "それ", these = "これら", those = "それら" })[w]
@@ -898,16 +1109,65 @@ function P.NPCoreRule(self, i)
 	if w == "another" and not self:StartsNoun(i + 1) then
 		Add(res, i + 1, { cat = "NP", ja = "もう1つ", pron = "another", person = 3, thing = true, indef = true, w = "another" }, 0.3)
 	end
-	-- how many people, how much money
-	if wh and (w == "how many" or w == "how much") and self:StartsNoun(i + 1) then
-		local k2, info2 = self:PreModifiers(i + 1)
-		for _, head in ipairs(self:Heads(k2)) do
-			local node = self:BuildNP(info2, head)
-			local animate = node.animate
-			node.ja = (w == "how many" and (animate and "何人の" or "いくつの") or "どれくらいの") .. node.ja
-			node.whDet = w
-			node.indef = nil
-			Add(res, head.stop, node, info2.score + (head.score or 0) * 0.1 - 0.3 * (head.count - 1))
+	-- how many [more] people, how much [more] money
+	if wh and (w == "how many" or w == "how much") then
+		local moreLead = self:W(i + 1) == "more"
+		local startAt = moreLead and (i + 2) or (i + 1)
+		if self:StartsNoun(startAt) then
+			local k2, info2 = self:PreModifiers(startAt)
+			for _, head in ipairs(self:Heads(k2)) do
+				local node = self:BuildNP(info2, head)
+				local animate = node.animate
+				local prefix = moreLead and "あと" or ""
+				node.ja = prefix .. (w == "how many" and (animate and "何人の" or "いくつの") or "どれくらいの") .. node.ja
+				node.whDet = w
+				node.indef = nil
+				Add(res, head.stop, node, info2.score + (head.score or 0) * 0.1 - 0.3 * (head.count - 1) + (moreLead and 0.4 or 0))
+			end
+		end
+	end
+	-- "not everyone", "not everybody", "not everything": partial negation subject
+	if w == "not" and (self:W(i + 1) == "everyone" or self:W(i + 1) == "everybody" or self:W(i + 1) == "everything") then
+		local nw = self:W(i + 1)
+		local ja = nw == "everything" and "すべてが" or "全員が"
+		Add(res, i + 2, {
+			cat = "NP", ja = ja, pron = nw, person = 3, neg = true, partialNeg = true,
+			animate = nw ~= "everything" or nil, thing = nw == "everything" or nil, def = true,
+		}, 1.0)
+	end
+	-- "almost everyone", "nearly half of my bank", "more than half of the group"
+	if (w == "almost" or w == "nearly") and i + 1 <= self.n then
+		for _, a in ipairs(self:NP(i + 1)) do
+			if not a.node.wh and (a.node.pron == "everyone" or a.node.pron == "everybody" or a.node.pron == "everything"
+				or a.node.pron == "all" or a.node.partitive ~= nil or a.node.count ~= nil) then
+				local copy = {}
+				for k2, v2 in pairs(a.node) do copy[k2] = v2 end
+				copy.ja = "ほぼ" .. (a.node.ja or "")
+				Add(res, a.stop, copy, a.score + 0.9)
+			end
+		end
+	end
+	if (w == "more" or w == "less") and self:W(i + 1) == "than" and i + 2 <= self.n then
+		for _, a in ipairs(self:NP(i + 2)) do
+			if not a.node.wh and (a.node.partitive ~= nil or a.node.count ~= nil) then
+				local copy = {}
+				for k2, v2 in pairs(a.node) do copy[k2] = v2 end
+				copy.ja = (a.node.ja or "") .. (w == "more" and "以上" or "未満")
+				Add(res, a.stop, copy, a.score + 1.0)
+			end
+		end
+	end
+	-- "about 20 percent of the boss hp": <NP2>の約20パーセント
+	if (w == "about" or w == "around" or w == "nearly" or w == "almost") and self:NumberAt(i + 1)
+		and (self:W(i + 2) == "percent" or (self.items[i + 2] and self.items[i + 2].kind == "raw" and self.items[i + 2].v == "%"))
+		and self:Has(i + 3, "OF") then
+		local pct = "約" .. self:NumberAt(i + 1) .. (self:W(i + 2) == "percent" and "パーセント" or "%")
+		for _, a in ipairs(self:NP(i + 4)) do
+			if not a.node.wh then
+				Add(res, a.stop, {
+					cat = "NP", ja = (a.node.ja or "") .. "の" .. pct, def = true, thing = true, w = "percent",
+				}, a.score + 1.2)
+			end
 		end
 	end
 	-- "any of the markers", "one of the keeps", "all of them"
@@ -946,11 +1206,11 @@ function P.NPCoreRule(self, i)
 
 	-- modifiers, then a head noun
 	local k, info = self:PreModifiers(i)
-	-- which class / what kind of: the question word is the modifier
-	if wh and w and (w == "which" or w == "what") and self:StartsNoun(i + 1) then
+	-- which class / what kind of / whose turn: the question word is the modifier
+	if wh and w and (w == "which" or w == "what" or w == "whose") and self:StartsNoun(i + 1) then
 		local k2, info2 = self:PreModifiers(i + 1)
 		for _, head in ipairs(self:Heads(k2)) do
-			info2.quant = w == "which" and "どの" or "どんな"
+			info2.quant = w == "which" and "どの" or (w == "whose" and "誰の" or "どんな")
 			local node = self:BuildNP(info2, head)
 			node.whDet = w
 			node.indef = nil
@@ -965,12 +1225,20 @@ function P.NPCoreRule(self, i)
 		-- "a lot of", "lots of" and friends already read as determiners
 		Add(res, head.stop, node, score)
 	end
+	-- "the old one", "a better one", "the new ones": adjective + pronoun head "one(s)" -> もの
+	if #info.adjs > 0 and (self:W(k) == "one" or self:W(k) == "ones") then
+		local head = { stop = k + 1, ja = "もの", w = self:W(k), plural = self:W(k) == "ones" or nil, count = 1, score = 0.4 }
+		local node = self:BuildNP(info, head)
+		node.thing = true
+		Add(res, head.stop, node, info.score + 0.4)
+	end
 
-	-- a gerund as a noun: "playing healer"
+	-- a gerund as a noun: "playing healer", "knowing the mechanics"
 	if self.Gerund then
 		local gerunds = self:Gerund(i)
+		local gBonus = i == 1 and 0.6 or -0.2
 		for _, g in ipairs(gerunds) do
-			Add(res, g.stop, { cat = "NP", gerund = g.node, ja = nil, def = true, w = "gerund" }, -0.2 + g.score)
+			Add(res, g.stop, { cat = "NP", gerund = g.node, ja = nil, def = true, w = "gerund" }, gBonus + g.score)
 		end
 	end
 	return res
@@ -1000,6 +1268,33 @@ end
 function P:NP(i) return self:Memo("NP", i, P.NPRule) end
 function P.NPRule(self, i)
 	local res = NewResults()
+	-- "neither X nor Y": negative coordinated noun phrase
+	if self:W(i) == "neither" and i + 2 <= self.n then
+		for _, a in ipairs(self:NPPoss(i + 1)) do
+			if not a.node.wh and not a.node.gerund and self:W(a.stop) == "nor" then
+				for _, b in ipairs(self:NPPoss(a.stop + 1)) do
+					if not b.node.wh and not b.node.gerund then
+						local node = {}
+						for key, value in pairs(a.node) do node[key] = value end
+						node.ja = (a.node.ja or "") .. "も" .. (b.node.ja or "") .. "も"
+						node.plural = true
+						node.list = true
+						node.neitherPair = true
+						node.neither = true
+						node.neg = true
+						node.rel = nil
+						node.first = a.node
+						node.second = b.node
+						node.joiner = "も"
+						node.time = (a.node.time and b.node.time) or nil
+						node.place = (a.node.place and b.node.place) or nil
+						node.animate = a.node.animate or b.node.animate
+						Add(res, b.stop, node, a.score + b.score + 0.8)
+					end
+				end
+			end
+		end
+	end
 	for _, a in ipairs(self:NPPoss(i)) do
 		Add(res, a.stop, a.node, a.score)
 		-- "the end of the dungeon"
@@ -1027,14 +1322,21 @@ function P.NPRule(self, i)
 		end
 		self:RelVariants(a, res)
 	end
-	-- lists: "food and potions", "a tank or a healer"
+	-- lists: "food and potions", "a tank or a healer", "a tank as well as two healers"
 	local more = {}
 	for _, a in ipairs(res) do more[#more + 1] = a end
 	for _, a in ipairs(more) do
 		local conj = self.items[a.stop]
-		local joiner = conj and conj.kind == "word" and (conj.w == "and" and "と" or (conj.w == "or" and "か")) or nil
+		local joiner, nextStart
+		if conj and conj.kind == "word" and (conj.w == "and" or conj.w == "or") then
+			joiner, nextStart = (conj.w == "and" and "と" or "か"), a.stop + 1
+		elseif conj and conj.kind == "word" and conj.w == "as well as" then
+			joiner, nextStart = "と", a.stop + 1
+		elseif conj and conj.kind == "word" and conj.w == "as" and self:W(a.stop + 1) == "well" and self:W(a.stop + 2) == "as" then
+			joiner, nextStart = "と", a.stop + 3
+		end
 		if joiner and not a.node.pron and not a.node.wh and not a.node.gerund then
-			for _, b in ipairs(self:NP(a.stop + 1)) do
+			for _, b in ipairs(self:NP(nextStart)) do
 				if not b.node.pron and not b.node.wh and not b.node.gerund then
 					local node = {}
 					for key, value in pairs(a.node) do node[key] = value end
@@ -1075,6 +1377,12 @@ L.PP_NOUN = { help = true, advice = true, tips = true, tip = true, info = true, 
 
 -- Words that stand for someone or something an infinitive can describe: "something to eat".
 L.INF_PRON = { something = "もの", anything = "もの", someone = "人", anyone = "人", somebody = "人", anybody = "人" }
+-- Indefinite pronouns that can also take a relative clause ("anyone who wants to join", "everything we need").
+L.REL_PRON_HEAD = {
+	something = "もの", anything = "もの", everything = "すべて", nothing = "もの",
+	someone = "人", anyone = "人", everyone = "全員", everybody = "全員",
+	somebody = "人", anybody = "人", nobody = "人",
+}
 
 -- Post-modifiers of a noun: a relative clause (the guy who sold me this), a contact clause
 -- (the item you need), a participle (a man playing guitar), an infinitive (time to go).
@@ -1084,7 +1392,9 @@ function P:RelVariants(a, res)
 	if node.wh or node.raw or node.gerund then return end
 	local nounHead = node.head or node.name or node.unknown or node.ofOwner or node.possessor
 	local infPron = node.pron and L.INF_PRON[node.pron]
-	if not nounHead and not infPron then return end
+	local relPronHead = node.pron and L.REL_PRON_HEAD[node.pron]
+	local theOne = node.def and node.w == "one"
+	if not nounHead and not infPron and not relPronHead and not theOne then return end
 	local k = a.stop
 	local w = self:W(k)
 	if not w then return end
@@ -1095,12 +1405,12 @@ function P:RelVariants(a, res)
 		Add(res, stop, copy, a.score + score)
 	end
 
-	if not infPron and L.PP_NOUN[node.w or ""] and (w == "with" or w == "about" or w == "on" or w == "regarding") then
+	if not infPron and not relPronHead and L.PP_NOUN[node.w or ""] and (w == "with" or w == "about" or w == "on" or w == "regarding") then
 		for _, pp in ipairs(self:PP(k)) do
 			With({ kind = "pp", pp = pp.node }, pp.stop, pp.score + 0.8)
 		end
 	end
-	if not infPron and nounHead and (w == "to" or w == "from" or w == "for" or w == "in" or w == "at" or w == "on") then
+	if not infPron and not relPronHead and nounHead and (w == "to" or w == "from" or w == "for" or w == "in" or w == "at" or w == "on") then
 		local nw = node.w or ""
 		local bonus = -0.8
 		if w == "to" and L.TO_NOUN[nw] then bonus = 0.8
@@ -1114,22 +1424,71 @@ function P:RelVariants(a, res)
 		end
 	end
 
-	if not infPron then
-		local relpron = (w == "that" and self:Has(k, "THAT")) or w == "who" or w == "which" or w == "whom"
-		if relpron then
-			-- the pronoun is the subject: "the guy who sold me this"
-			for _, vg in ipairs(self:VG(k + 1)) do
-				local v = vg.node
-				if v.verb or v.be then
-					for _, c in ipairs(self:Comps(v.stop, v)) do
-						local ok = not (v.be and not v.verb and not S.HasComplement(c.node.comps))
-						if ok then With({ kind = "subj", vg = v, comps = c.node.comps }, c.stop, vg.score + c.score + 0.4) end
+	local relpron = (w == "that" and self:Has(k, "THAT")) or w == "who" or w == "which" or w == "whom"
+	if relpron then
+		-- the pronoun is the subject: "the guy who sold me this", "anyone who wants to join"
+		for _, vg in ipairs(self:VG(k + 1)) do
+			local v = vg.node
+			if v.verb or v.be then
+				for _, c in ipairs(self:Comps(v.stop, v)) do
+					local ok = not (v.be and not v.verb and not S.HasComplement(c.node.comps))
+					if ok then With({ kind = "subj", vg = v, comps = c.node.comps }, c.stop, vg.score + c.score + 0.4) end
+				end
+			end
+		end
+		-- the pronoun is the object: "the item that you need"
+		if w ~= "who" then
+			for _, s in ipairs(self:NP(k + 1)) do
+				if not s.node.wh then
+					for _, vg in ipairs(self:VG(s.stop)) do
+						local v = vg.node
+						if v.verb then
+							for _, c in ipairs(self:Comps(v.stop, v)) do
+								local npIdx, npCount = nil, 0
+								for ci, comp in ipairs(c.node.comps) do
+									if comp.kind == "np" and not comp.node.time and not comp.node.place then
+										npCount = npCount + 1
+										npIdx = ci
+									end
+								end
+								local vBase = v.verb and (v.verb.base or v.verb.w) or ""
+								local ditransIO = npCount == 1 and L.DITRANS[vBase] and c.node.comps[npIdx]
+									and (c.node.comps[npIdx].node.pron or c.node.comps[npIdx].node.animate)
+								if npCount == 0 or ditransIO then
+									local useComps = c.node.comps
+									if ditransIO then
+										useComps = {}
+										for ci, comp in ipairs(c.node.comps) do
+											if ci == npIdx then
+												local npCopy = {}
+												for nk, nv in pairs(comp.node) do npCopy[nk] = nv end
+												npCopy.relIO = true
+												useComps[ci] = { kind = "np", node = npCopy }
+											else
+												useComps[ci] = comp
+											end
+										end
+									end
+									With({ kind = "obj", subj = s.node, vg = v, comps = useComps }, c.stop, s.score + vg.score + c.score + 0.2)
+									if npCount == 0 then
+										local sp = self:W(c.stop)
+										if sp and ({ about = true, with = true, on = true, ["for"] = true, ["in"] = true, at = true, from = true, to = true })[sp] then
+											With({ kind = "obj", subj = s.node, vg = v, comps = c.node.comps, strandedPrep = sp }, c.stop + 1, s.score + vg.score + c.score + 0.5)
+										end
+									end
+								end
+							end
+						end
 					end
 				end
 			end
-			-- the pronoun is the object: "the item that you need"
-			if w ~= "who" then
-				for _, s in ipairs(self:NP(k + 1)) do
+		end
+	end
+	-- whose: "the player whose guild we joined"
+	if w == "whose" and not relPronHead then
+		for _, owned in ipairs(self:NP(k + 1)) do
+			if not owned.node.pron and not owned.node.wh then
+				for _, s in ipairs(self:NP(owned.stop)) do
 					if not s.node.wh then
 						for _, vg in ipairs(self:VG(s.stop)) do
 							local v = vg.node
@@ -1140,7 +1499,7 @@ function P:RelVariants(a, res)
 										if comp.kind == "np" and not comp.node.time and not comp.node.place then hasObject = true end
 									end
 									if not hasObject then
-										With({ kind = "obj", subj = s.node, vg = v, comps = c.node.comps }, c.stop, s.score + vg.score + c.score + 0.2)
+										With({ kind = "whose", owned = owned.node, subj = s.node, vg = v, comps = c.node.comps }, c.stop, owned.score + s.score + vg.score + c.score + 0.5)
 									end
 								end
 							end
@@ -1149,42 +1508,89 @@ function P:RelVariants(a, res)
 				end
 			end
 		end
-		-- where / when: "the place where we met"
-		if w == "where" or (w == "when" and (L.GAP_NOUN[node.w or ""] or L.TIME_NOUN[node.w or ""])) then
-			for _, cl in ipairs(self:Clause(k + 1)) do
-				if cl.node.kind == "decl" then With({ kind = "adv", clause = cl.node, wh = w }, cl.stop, cl.score + 0.2) end
-			end
+	end
+	-- where / when: "the place where we met", "this is the dungeon where the lead drops"
+	if not relPronHead and (w == "where" or (w == "when" and (L.GAP_NOUN[node.w or ""] or L.TIME_NOUN[node.w or ""]))) then
+		for _, cl in ipairs(self:Clause(k + 1)) do
+			if cl.node.kind == "decl" then With({ kind = "adv", clause = cl.node, wh = w }, cl.stop, cl.score + 0.2) end
 		end
-		-- no pronoun: "the item you need", "the best run we ever had"
-		if (node.def or node.superlative) and (L.SUBJECT_FORMS[w] or w == "you") and not self:Has(k, "WH") then
-			for _, s in ipairs(self:NP(k)) do
-				if s.node.pron and not s.node.wh then
-					for _, vg in ipairs(self:VG(s.stop)) do
-						local v = vg.node
-						if v.verb then
-							for _, c in ipairs(self:Comps(v.stop, v)) do
-								local hasObject = false
-								for _, comp in ipairs(c.node.comps) do
-									if comp.kind == "np" and not comp.node.time and not comp.node.place then hasObject = true end
+	end
+	-- no pronoun: "the item you need", "everything we need", "an armory assistant I can use", "the set I was talking about"
+	if (node.def or node.indef or node.superlative or relPronHead) and (L.SUBJECT_FORMS[w] or w == "you") and not self:Has(k, "WH") then
+		local indefPenalty = (node.indef and not node.def and not node.superlative and not relPronHead) and -0.25 or 0
+		for _, s in ipairs(self:NP(k)) do
+			if s.node.pron and not s.node.wh then
+				for _, vg in ipairs(self:VG(s.stop)) do
+					local v = vg.node
+					if v.verb then
+						for _, c in ipairs(self:Comps(v.stop, v)) do
+							local npIdx, npCount = nil, 0
+							for ci, comp in ipairs(c.node.comps) do
+								if comp.kind == "np" and not comp.node.time and not comp.node.place then
+									npCount = npCount + 1
+									npIdx = ci
 								end
-								if not hasObject then
-									With({ kind = "obj", subj = s.node, vg = v, comps = c.node.comps, contact = true }, c.stop, s.score + vg.score + c.score - 0.2)
-								elseif L.GAP_NOUN[node.w or ""] then
-									local clause = { cat = "CL", kind = "decl", subj = s.node, vg = v, comps = c.node.comps }
-									With({ kind = "adv", clause = clause, contact = true }, c.stop, s.score + vg.score + c.score + 0.3)
+							end
+							local vBase = v.verb and (v.verb.base or v.verb.w) or ""
+							local ditransIO = npCount == 1 and L.DITRANS[vBase] and c.node.comps[npIdx]
+								and (c.node.comps[npIdx].node.pron or c.node.comps[npIdx].node.animate)
+							if npCount == 0 or ditransIO then
+								local useComps = c.node.comps
+								if ditransIO then
+									useComps = {}
+									for ci, comp in ipairs(c.node.comps) do
+										if ci == npIdx then
+											local npCopy = {}
+											for nk, nv in pairs(comp.node) do npCopy[nk] = nv end
+											npCopy.relIO = true
+											useComps[ci] = { kind = "np", node = npCopy }
+										else
+											useComps[ci] = comp
+										end
+									end
 								end
+								With({ kind = "obj", subj = s.node, vg = v, comps = useComps, contact = true }, c.stop, s.score + vg.score + c.score + 0.2 + indefPenalty)
+								if npCount == 0 then
+									local sp = self:W(c.stop)
+									if sp and ({ about = true, with = true, on = true, ["for"] = true, ["in"] = true, at = true, from = true, to = true })[sp] then
+										With({ kind = "obj", subj = s.node, vg = v, comps = c.node.comps, contact = true, strandedPrep = sp }, c.stop + 1, s.score + vg.score + c.score + 0.6 + indefPenalty)
+									end
+								end
+							elseif L.GAP_NOUN[node.w or ""] then
+								local clause = { cat = "CL", kind = "decl", subj = s.node, vg = v, comps = c.node.comps }
+								With({ kind = "adv", clause = clause, contact = true }, c.stop, s.score + vg.score + c.score + 0.3 + indefPenalty)
 							end
 						end
 					end
 				end
 			end
 		end
-		-- a participle: "a man playing guitar"
+	end
+	-- a participle: "a man playing guitar" / passive participle with PP: "the gear sold on that trader"
+	if not relPronHead then
 		local ing = self:VerbAt(k, "ing")
-		if ing and not (L.GERUND[ing.base or ""] and false) then
+		if ing then
 			local vg = { cat = "VG", verb = ing, prog = true, advs = {}, stop = k + 1 }
 			for _, c in ipairs(self:Comps(k + 1, vg)) do
 				With({ kind = "subj", vg = vg, comps = c.node.comps }, c.stop, c.score + 0.1)
+			end
+		end
+		local pp = self:VerbAt(k, "past")
+		local ppFirst = pp and pp.orig and pp.orig:lower():match("^([a-z]+)")
+		local pastOnly = ppFirst and ({
+			ran = true, went = true, came = true, saw = true, did = true, fell = true,
+			began = true, broke = true, chose = true, drove = true, ate = true, flew = true,
+			forgot = true, forgave = true, froze = true, gave = true, grew = true, hid = true,
+			knew = true, rode = true, rang = true, rose = true, shook = true, sang = true,
+			sank = true, spoke = true, stole = true, swam = true, took = true, tore = true,
+			threw = true, woke = true, wore = true, wrote = true,
+		})[ppFirst]
+		if pp and not pp.extraPast and not pastOnly and self:Has(k + 1, "PREP") then
+			local vg = { cat = "VG", verb = pp, passive = true, prog = true, advs = {}, stop = k + 1 }
+			for _, c in ipairs(self:Comps(k + 1, vg)) do
+				if #c.node.comps >= 1 and c.node.comps[1].kind == "pp" then
+					With({ kind = "subj", vg = vg, comps = c.node.comps }, c.stop, c.score + 0.1)
+				end
 			end
 		end
 	end
@@ -1212,9 +1618,29 @@ function P.AdjPRule(self, i)
 		k = k + 1
 		w = self:W(k)
 	end
+	-- "the easiest", "the best", "the strongest": standalone superlative adjective complement
+	if w == "the" then
+		local sup = self:Has(k + 1, "ADJ")
+		if sup and sup.infl == "superlative" and not self:StartsNoun(k + 2, true) then
+			Add(res, k + 2, {
+				cat = "ADJP", entry = sup.entry, infl = "superlative",
+				ja = sup.entry.ja, w = self:W(k + 1),
+			}, 0.8 + sup.pref * 0.2)
+		end
+	end
 	-- "way too hard", "much too easy"
 	if (w == "way" or w == "much" or w == "far") and self:W(k + 1) == "too" and self:AdjLike(k + 2) then
 		k = k + 1
+		w = self:W(k)
+	end
+	-- "much better", "way faster", "far easier", "even stronger", "a lot easier": comparative intensifier
+	if (w == "much" or w == "way" or w == "far" or w == "even") and self:Has(k + 1, "ADJ") and self:Has(k + 1, "ADJ").infl == "comparative" then
+		degreeJa = w == "even" and "さらに" or "ずっと"
+		k = k + 1
+		w = self:W(k)
+	elseif w == "a" and self:W(k + 1) == "lot" and self:Has(k + 2, "ADJ") and self:Has(k + 2, "ADJ").infl == "comparative" then
+		degreeJa = "ずっと"
+		k = k + 2
 		w = self:W(k)
 	end
 	local adverb = self:Has(k, "ADV")
@@ -1228,6 +1654,13 @@ function P.AdjPRule(self, i)
 			cat = "ADJP", entry = adj.entry, infl = adj.infl or more, degree = degreeJa, too = tooFlag,
 			ja = adj.entry.ja, w = self:W(k),
 		}, adj.pref * 0.2 - (adj.infl == "adverb" and 3 or 0))
+		-- "<adj> enough": "high enough", "good enough", "big enough"
+		if self:W(k + 1) == "enough" and adj.infl ~= "adverb" and not tooFlag then
+			Add(res, k + 2, {
+				cat = "ADJP", entry = adj.entry, infl = adj.infl or more, degree = degreeJa, enough = true,
+				ja = adj.entry.ja, w = self:W(k),
+			}, adj.pref * 0.2 + 0.9)
+		end
 	end
 	-- a verb that is stored as a state: tired, ready, done
 	local verb = self:Has(k, "V")
@@ -1284,9 +1717,15 @@ function P.PPRule(self, i)
 	end
 	if prep or isTo then
 		local entry = prep and prep.entry or { ja = "に" }
+		local prepBonus = (w == "before" or w == "after") and 0.6 or 0
 		for _, a in ipairs(self:NP(i + 1)) do
 			if not a.node.wh or true then
-				Add(res, a.stop, { cat = "PP", prep = w, entry = entry, np = a.node, w = w }, a.score + (prep and prep.pref * 0.1 or 0))
+				Add(res, a.stop, { cat = "PP", prep = w, entry = entry, np = a.node, w = w }, a.score + prepBonus + (prep and prep.pref * 0.1 or 0))
+			end
+		end
+		if w == "before" or w == "after" or w == "despite" or w == "in spite of" then
+			for _, g in ipairs(self:Gerund(i + 1)) do
+				Add(res, g.stop, { cat = "PP", prep = w, entry = entry, np = { cat = "NP", gerund = g.node, time = (w == "before" or w == "after") or nil }, w = w }, g.score + 1.5)
 			end
 		end
 		-- "from here", "in there": an adverb of place after the preposition
@@ -1380,6 +1819,7 @@ function P:VGStep(k, st, res)
 				and not (L.DEGREE[aw] and self:AdjLike(k + 1)) then
 				st = CopyState(st)
 				st.advs[#st.advs + 1] = { ja = adv.entry.ja, w = aw }
+				if L.SEMI_NEG_ADV[aw] then st.neg = true end
 				k = k + 1
 			else
 				break
@@ -1389,7 +1829,7 @@ function P:VGStep(k, st, res)
 	local w = self:W(k)
 	if not w then return end
 	local hasMain = st.verbSeen
-	local bareNeeded = st.modal or st.doSupport or st.haveto or st.goingto or st.usedto or st.ableto or st.inf
+	local bareNeeded = st.modal or st.doSupport or st.haveto or st.goingto or st.usedto or st.ableto or st.supposedto or st.aboutto or st.inf
 
 	-- modal
 	local modal = self:Has(k, "MODAL")
@@ -1442,7 +1882,7 @@ function P:VGStep(k, st, res)
 		local s = CopyState(st)
 		local form = b.be
 		-- be (base) only after to / a modal / do; been only after have; a command takes "be", not "is"
-		if form.base and not (st.inf or st.modal or st.goingto or st.doSupport or st.haveto) then return end
+		if form.base and not (st.inf or st.modal or st.goingto or st.doSupport or st.haveto or st.usedto or st.supposedto or st.aboutto or st.ableto) then return end
 		if st.inf and not form.base then return end
 		if form.participle and not st.perfect then return end
 		if form.past then s.past = true end
@@ -1452,11 +1892,20 @@ function P:VGStep(k, st, res)
 		self:AfterBe(k + 1, s, res, form)
 	end
 
-	-- used to + verb
-	if w == "used" and self:Has(k + 1, "TO") and self:VerbAt(k + 2, "base") and not bareNeeded and not st.be then
+	-- "ought to" + verb: equivalent to "should"
+	if w == "ought" and self:Has(k + 1, "TO") and not bareNeeded and not st.modal then
+		local s = CopyState(st)
+		s.modal = "should"
+		s.bonus = (s.bonus or 0) + 1.5
+		self:VGStep(k + 2, s, res)
+	end
+
+	-- used to + verb / be
+	if w == "used" and self:Has(k + 1, "TO") and (self:VerbAt(k + 2, "base") or self:W(k + 2) == "be") and not bareNeeded and not st.be then
 		local s = CopyState(st)
 		s.usedto = true
 		s.past = true
+		s.bonus = (s.bonus or 0) + 3.5
 		self:VGStep(k + 2, s, res)
 	end
 
@@ -1481,12 +1930,13 @@ function P:VGStep(k, st, res)
 			local s = CopyState(st)
 			s.verbSeen = true
 			if not bareNeeded and not st.perfect and infl == "past" then s.past = true end
-			-- get/got + participle: a passive
-			if v.base == "get" and not bareNeeded and self:VerbAt(k + 1, "past") then
+			-- get/got + participle: a passive ("got kicked", "got healed", "will get banned", "saw the tank get one-shot")
+			if v.base == "get" and self:VerbAt(k + 1, "past") then
+				local pp = self:VerbAt(k + 1, "past")
 				local g = CopyState(s)
 				g.passive = true
 				g.getPassive = true
-				Emit(res, g, self:Has(k + 1, "V"), k + 2, 0.3)
+				Emit(res, g, pp, k + 2, 1.4)
 			end
 			-- "finished": the verb form wins over the state it is also stored as
 			local penalty = 0
@@ -1530,6 +1980,16 @@ function P:AfterBe(m, s, res, form)
 			self:VGStep(j + 2, g, res)
 		end
 		if not (self:W(j) == "going" and self:Has(j + 1, "TO") and self:VerbAt(j + 2, "base")) then
+			-- "is getting nerfed", "are getting farmed": progressive get-passive
+			if ing.base == "get" and self:VerbAt(j + 1, "past") then
+				local gpp = self:VerbAt(j + 1, "past")
+				local gp = CopyState(s)
+				gp.be = nil
+				gp.prog = true
+				gp.passive = true
+				gp.getPassive = true
+				Emit(res, gp, gpp, j + 2, 2.2)
+			end
 			local p = CopyState(s)
 			p.be = nil
 			p.prog = true
@@ -1547,13 +2007,31 @@ function P:AfterBe(m, s, res, form)
 			Emit(res, q, pp, j + 1, 0.2)
 		end
 	end
-	-- "able to" + verb
-	if self:W(j) == "able" and self:Has(j + 1, "TO") and self:VerbAt(j + 2, "base") then
+	-- "able to" + verb / be
+	if self:W(j) == "able" and self:Has(j + 1, "TO") and (self:VerbAt(j + 2, "base") or self:W(j + 2) == "be") then
 		local a = CopyState(s)
 		a.be = nil
 		a.ableto = true
 		a.bonus = (a.bonus or 0) + 2.5
 		self:VGStep(j + 2, a, res)
+	end
+	-- "supposed to" / "meant to" + verb / be
+	local jOrig = self.items[j] and self.items[j].orig and self.items[j].orig:lower()
+	if (self:W(j) == "supposed" or self:W(j) == "meant" or jOrig == "supposed" or jOrig == "meant")
+		and self:Has(j + 1, "TO") and (self:VerbAt(j + 2, "base") or self:W(j + 2) == "be") then
+		local sp = CopyState(s)
+		sp.be = nil
+		sp.supposedto = true
+		sp.bonus = (sp.bonus or 0) + 3.5
+		self:VGStep(j + 2, sp, res)
+	end
+	-- "about to" + verb ("the server is about to crash")
+	if self:W(j) == "about" and self:Has(j + 1, "TO") and (self:VerbAt(j + 2, "base") or self:W(j + 2) == "be") then
+		local ab = CopyState(s)
+		ab.be = nil
+		ab.aboutto = true
+		ab.bonus = (ab.bonus or 0) + 3.0
+		self:VGStep(j + 2, ab, res)
 	end
 	-- a plain copula: the complement follows; the clause reads it
 	Emit(res, s, nil, j, -0.1)
@@ -1578,6 +2056,7 @@ L.OBJ_INF = {
 	want = true, need = true, ask = true, tell = true, expect = true, allow = true, invite = true, order = true,
 	remind = true, wish = true, help = true, get = true, ["would like"] = true, like = true, force = true,
 	require = true, teach = true, advise = true, warn = true, encourage = true, trust = true,
+	convince = true, persuade = true, cause = true, enable = true, urge = true,
 	let = true, make = true, have = true, see = true, hear = true, watch = true,
 }
 L.STATIVE_START = {
@@ -1620,8 +2099,8 @@ function P:ExtendComps(idx, st, states, ctx)
 	local base = ctx.base
 	local R = self.R[idx]
 	local noClause = not st.clause
-	-- an NP (object, or the complement of a copula)
-	if noClause and (not st.adj or (st.adj.entry and st.adj.entry.particle and st.nnp == 0)) then
+	-- an NP (object, or the complement of a copula, or complement of "worth")
+	if noClause and (not st.adj or ((st.adj.entry and st.adj.entry.particle or st.adj.w == "worth") and st.nnp == 0)) then
 		for _, a in ipairs(self:NP(idx)) do
 			local np = a.node
 			local inc = 0.45 + a.score
@@ -1643,12 +2122,13 @@ function P:ExtendComps(idx, st, states, ctx)
 				-- a second noun phrase: two objects, or a time or place said as a noun
 				if np.time or np.place then
 					inc = inc - 0.2
-				elseif (L.DITRANS[base or ""] or L.OBJ_INF[base or ""]) and st.nnp == 1 and not L.CAUSE_BARE[base or ""] or (base == "make" or base == "get") and st.nnp == 1 then
+				elseif ((L.DITRANS[base or ""] or L.OBJ_INF[base or ""]) and st.nnp == 1 and not L.CAUSE_BARE[base or ""] or (base == "make" or base == "get" or base == "consider") and st.nnp == 1)
+					and st.comps[#st.comps] and st.comps[#st.comps].kind == "np" then
 					local first
 					for k = #st.comps, 1, -1 do
 						if st.comps[k].kind == "np" then first = st.comps[k].node break end
 					end
-					if first and (first.pron or first.animate or first.name) then inc = inc + 0.2 else ok = false end
+					if base == "consider" or (first and (first.pron or first.animate or first.name)) then inc = inc + 0.2 else ok = false end
 				else
 					ok = false
 				end
@@ -1669,10 +2149,11 @@ function P:ExtendComps(idx, st, states, ctx)
 		Push(states, idx + 1, st, { cat = "PP", prep = self:W(idx), entry = prep.entry, stranded = true, w = self:W(idx) }, "pp", 0.3)
 	end
 	-- a prepositional phrase
-	local infHere = self:Has(idx, "TO") and #self:Inf(idx) > 0
+	local infHere = self:Has(idx, "TO") and #self:Inf(idx) > 0 and base ~= "swap"
 	for _, a in ipairs(self:PP(idx)) do
 		local inc = 0.1 + a.score
 		if infHere and a.node.prep == "to" then inc = inc - 1.5 end
+		if base == "swap" and a.node.prep == "to" then inc = inc + 1.0 end
 		-- a gerund after a preposition is read in the NP; keep the phrase attached to the verb
 		Push(states, a.stop, st, a.node, "pp", inc)
 	end
@@ -1692,17 +2173,24 @@ function P:ExtendComps(idx, st, states, ctx)
 			Push(states, a.stop, st, a.node, "adj", inc, { adj = a.node })
 		end
 	end
-	-- "than X" after an adjective
+	-- "than X" after an adjective ("stronger than a healer", "easier than before")
 	if st.adj and self:Has(idx, "THAN") then
 		for _, a in ipairs(self:NP(idx + 1)) do
 			Push(states, a.stop, st, a.node, "than", 0.3 + a.score, nil)
 		end
+		local thanAdv = self:Has(idx + 1, "ADV")
+		if thanAdv and thanAdv.entry and thanAdv.entry.time then
+			Push(states, idx + 2, st, { cat = "NP", ja = thanAdv.entry.ja, time = true, def = true, w = self:W(idx + 1) }, "than", 0.3, nil)
+		end
 	end
-	-- "to" + verb
-	if self:Has(idx, "TO") and not st.thatClause then
+	-- "[not] to" + verb (not for "swap to dps/tank/healer" where "to" is a destination preposition)
+	local hasInfHere = self:Has(idx, "TO") or (self:W(idx) == "not" and self:Has(idx + 1, "TO"))
+	if hasInfHere and not st.thatClause and base ~= "swap" then
 		for _, a in ipairs(self:Inf(idx)) do
 			local inc
-			if L.TO_VERB[base or ""] or L.OBJ_INF[base or ""] and st.nnp >= 1 then
+			if L.OBJ_INF[base or ""] and st.nnp >= 1 then
+				inc = 1.4 + a.score
+			elseif L.TO_VERB[base or ""] then
 				inc = 0.7 + a.score
 			elseif st.adj then
 				inc = 0.5 + a.score
@@ -1711,6 +2199,7 @@ function P:ExtendComps(idx, st, states, ctx)
 			else
 				inc = 0.0 + a.score
 			end
+			if self:W(idx) == "not" then inc = inc + 0.8 end
 			Push(states, a.stop, st, a.node, "inf", inc, { clause = true })
 		end
 	end
@@ -1727,10 +2216,31 @@ function P:ExtendComps(idx, st, states, ctx)
 			end
 		end
 	end
-	-- a verb with -ing
-	if noClause and (L.GERUND[base or ""] or base == "go" or ctx.copula and false) then
+	-- "get my gear repaired", "had his account hacked": get/have + NP + past participle
+	if noClause and (base == "get" or base == "have") and st.nnp == 1 then
+		local pp = self:VerbAt(idx, "past")
+		if pp and not pp.extraPast then
+			Push(states, idx + 1, st, pp, "objPP", 1.3)
+		end
+	end
+	-- a verb with -ing (after gerund-taking verbs, "worth", "busy", "spend/waste <NP>", "have trouble/a hard time", "keep/leave/catch <NP>")
+	local objGerund = false
+	if st.nnp == 1 and (base == "spend" or base == "waste" or base == "keep" or base == "leave" or base == "catch") then
+		objGerund = true
+	elseif st.nnp == 1 and base == "have" then
+		local firstNP
+		for _, comp in ipairs(st.comps) do if comp.kind == "np" then firstNP = comp.node break end end
+		local fw = firstNP and firstNP.w or ""
+		if fw == "trouble" or fw == "difficulty" or fw == "problems" or fw == "fun"
+			or (fw == "time" and firstNP.adjective and #firstNP.adjective > 0) then
+			objGerund = true
+		end
+	end
+	if noClause and (L.GERUND[base or ""] or base == "go" or objGerund
+		or (st.adj and (st.adj.w == "worth" or st.adj.w == "busy" or st.adj.w == "done") and st.nnp == 0)) then
+		local bonus = objGerund and 1.8 or 1.3
 		for _, a in ipairs(self:Gerund(idx)) do
-			Push(states, a.stop, st, a.node, "ger", 1.3 + a.score, { clause = true })
+			Push(states, a.stop, st, a.node, "ger", bonus + a.score, { clause = true })
 		end
 	end
 	-- "have no idea what I'm doing"
@@ -1742,11 +2252,13 @@ function P:ExtendComps(idx, st, states, ctx)
 	end
 	-- a clause as the object: "think we should wait", "know where it is"
 	if noClause and base and L.REPORT[base] then
-		local k = idx
-		if self:Has(k, "THAT") and self:W(k) == "that" then k = k + 1 end
-		for _, a in ipairs(self:Clause(k)) do
-			if (a.node.kind == "decl" and a.node.subj) or a.node.kind == "there" then
-				Push(states, a.stop, st, a.node, "that", 0.55 + a.score, { clause = true, thatClause = true })
+		if st.nnp == 0 or L.OBJ_THAT[base] then
+			local k = idx
+			if self:Has(k, "THAT") and self:W(k) == "that" then k = k + 1 end
+			for _, a in ipairs(self:Clause(k)) do
+				if (a.node.kind == "decl" and a.node.subj) or a.node.kind == "there" then
+					Push(states, a.stop, st, a.node, "that", 0.55 + a.score, { clause = true, thatClause = true })
+				end
 			end
 		end
 		for _, a in ipairs(self:EmbeddedWh(idx)) do
@@ -1762,10 +2274,16 @@ end
 function P:Inf(i) return self:Memo("Inf", i, P.InfRule) end
 function P.InfRule(self, i)
 	local res = NewResults()
-	if not self:Has(i, "TO") then return res end
-	local st = { advs = {}, inf = true }
+	local k = i
+	local neg = false
+	if self:W(k) == "not" and self:Has(k + 1, "TO") then
+		neg = true
+		k = k + 1
+	end
+	if not self:Has(k, "TO") then return res end
+	local st = { advs = {}, inf = true, neg = neg or nil }
 	local group = NewResults()
-	self:VGStep(i + 1, st, group)
+	self:VGStep(k + 1, st, group)
 	for _, vg in ipairs(group) do
 		for _, c in ipairs(self:Comps(vg.stop, vg.node)) do
 			Add(res, c.stop, { cat = "INF", vg = vg.node, comps = c.node.comps }, vg.score + c.score)
@@ -1781,6 +2299,15 @@ function P.GerundRule(self, i)
 	local neg = false
 	local k = i
 	if self:Has(k, "NEG") and self:W(k) == "not" then neg = true k = k + 1 end
+	-- "being afk", "being late", "being a tank" (never steal "am/was/been being <pp>" passive progressive)
+	if self:W(k) == "being" and not self:VerbAt(k + 1, "past") and not (k > 1 and self:Has(k - 1, "BE")) then
+		local vg = { cat = "VG", be = true, gerund = true, neg = neg or nil, advs = {}, stop = k + 1 }
+		for _, c in ipairs(self:Comps(k + 1, vg)) do
+			if S.HasComplement(c.node.comps) then
+				Add(res, c.stop, { cat = "GER", vg = vg, comps = c.node.comps }, c.score - 0.3)
+			end
+		end
+	end
 	local ing = self:VerbAt(k, "ing")
 	if not ing then return res end
 	local vg = { cat = "VG", verb = ing, gerund = true, neg = neg or nil, advs = {}, stop = k + 1 }
@@ -1903,7 +2430,7 @@ function P:Agreement(subj, vg)
 		if vg.haveWord == "has" and singular3 then score = score + 0.4 end
 		if vg.haveWord == "has" and not singular3 then Bad() end
 		if vg.haveWord == "have" and singular3 and subj.pron ~= "you" then Bad() end
-	elseif verb and not (vg.modal or vg.perfect or vg.prog or vg.passive or vg.goingto or vg.haveto or vg.ableto or vg.usedto) then
+	elseif verb and not (vg.modal or vg.perfect or vg.prog or vg.passive or vg.goingto or vg.haveto or vg.ableto or vg.usedto or vg.supposedto) then
 		if verb.infl == "third" then
 			if not singular3 then Bad() else score = score + 0.4 end
 		elseif verb.infl == nil then
@@ -1950,9 +2477,29 @@ function P:ClauseDecl(i, res)
 				for _, c in ipairs(self:Comps(v.stop, v)) do
 					local comps = c.node.comps
 					if not (v.be and not v.verb and not HasComplement(comps)) then
-						local node = { cat = "CL", kind = "decl", subj = subj, vg = v, comps = comps }
+						-- Invariant past/present verb with 3rd-person singular subject ("she hit", "he let",
+						-- "he put", "my internet cut out", "he quit", "that hurt") is unambiguously past tense.
+						local useV = v
+						local singular3 = (subj.pron == nil or subj.pron == "he" or subj.pron == "she" or subj.pron == "it"
+							or subj.pron == "that" or subj.pron == "this" or L.INDEF_PRON[subj.pron or ""] ~= nil) and not subj.plural
+						if singular3 and subj.pron ~= "you" and v.verb and v.verb.infl == nil and not v.past
+							and not (v.modal or v.perfect or v.prog or v.passive or v.doSupport or v.be or v.haveto or v.goingto or v.ableto or v.usedto or v.supposedto) then
+							local vb = v.verb.base or v.verb.w or ""
+							local lead = vb:match("^(%S+)") or vb
+							local irr = T.irregular and T.irregular[lead]
+							if irr and irr.base == lead and irr.inflection == "past" then
+								local vPast = CopyState(v)
+								vPast.past = true
+								local verbCopy = {}
+								for k2, val2 in pairs(v.verb) do verbCopy[k2] = val2 end
+								verbCopy.infl = "past"
+								vPast.verb = verbCopy
+								useV = vPast
+							end
+						end
+						local node = { cat = "CL", kind = "decl", subj = subj, vg = useV, comps = comps }
 						local wrongCase = subj.pron and ({ me = true, him = true, them = true, us = true })[subj.pron] and -3 or 0
-						Add(res, c.stop, node, 1 + s.score + vg.score + c.score + self:Agreement(subj, v) + wrongCase)
+						Add(res, c.stop, node, 1 + s.score + vg.score + c.score + self:Agreement(subj, useV) + wrongCase)
 						-- "everyone stack on me", "guys wait": a command with the group named in front
 						if subj.pron and L.VOCATIVE[subj.pron] and v.verb and v.verb.infl == nil
 							and not (v.modal or v.perfect or v.prog or v.passive or v.doSupport or v.be or v.haveto or v.goingto) then
@@ -2022,7 +2569,7 @@ function P:ClauseYesNo(i, res)
 	end)
 end
 
-L.WH_NP = { who = true, whom = true, what = true, which = true, whose = true }
+L.WH_NP = { who = true, whom = true, what = true, which = true, whose = true, ["what else"] = true, ["who else"] = true, ["which one"] = true }
 L.VOCATIVE = { everyone = true, everybody = true, guys = true }
 -- "any of the markers", "one of the keeps", "all of them"
 L.PARTITIVE = {
@@ -2091,6 +2638,14 @@ function P:ClauseImperative(i, res)
 				Add(res, c.stop, { cat = "CL", kind = "lets", vg = vg.node, comps = c.node.comps }, 0.5 + vg.score + c.score)
 			end
 		end
+	elseif self:W(k) == "let" and self:W(k + 1) == "us" then
+		local group = NewResults()
+		self:VGStep(k + 2, st, group)
+		for _, vg in ipairs(group) do
+			for _, c in ipairs(self:Comps(vg.stop, vg.node)) do
+				Add(res, c.stop, { cat = "CL", kind = "lets", vg = vg.node, comps = c.node.comps }, 0.9 + vg.score + c.score)
+			end
+		end
 	end
 	-- let me / let us / let him + verb: the verb "let" with a bare verb after its object
 	if self:Has(k, "LET") and false then return end
@@ -2112,12 +2667,16 @@ function P:ClauseImperative(i, res)
 				if not (v.be and not v.verb and not HasComplement(comps)) then
 					local base = v.verb and (v.verb.base or v.verb.w) or "be"
 					local penalty = L.STATIVE_START[base] and -1.5 or 0
+					-- Bare role noun ("tank", "dps") alone or before a place ("tank on right") is not a command
+					local skipRoleImp = (base == "tank" or base == "dps") and (#comps == 0 or (comps[1].kind == "pp" and L.PLACE_PREP[comps[1].node.prep]))
 					-- a verb stored as an adjective (売りたい, 好き) is a statement about the speaker, not a command
 					local ve = v.verb and v.verb.entry
 					if ve and (ve.class == "i" or ve.class == "na" or (ve.ja or ""):sub(-9) == "ている" or (ve.ja or ""):sub(-9) == "でいる") then
 						penalty = penalty - 4
 					end
-					Add(res, c.stop, { cat = "CL", kind = "imp", vg = v, comps = comps }, 0.3 + vg.score + c.score + penalty)
+					if not skipRoleImp then
+						Add(res, c.stop, { cat = "CL", kind = "imp", vg = v, comps = comps }, 0.3 + vg.score + c.score + penalty)
+					end
 				end
 			end
 		end
@@ -2254,17 +2813,18 @@ end
 function P:ClauseFront(i, res)
 	local adv = self:Has(i, "ADV")
 	local w = self:W(i)
-	if adv and adv.entry and w and (L.TIME_ADV[w] or L.SENTENCE_ADV[w] or adv.entry.time) then
+	if adv and adv.entry and w and (L.TIME_ADV[w] or L.SENTENCE_ADV[w] or adv.entry.time or (adv.item and adv.item.phrase)) then
 		for _, a in ipairs(self:Clause(i + 1)) do
 			local node = {}
 			for k, v in pairs(a.node) do node[k] = v end
-			local front = { { ja = adv.entry.ja, w = w, sentence = L.SENTENCE_ADV[w] } }
+			local isSent = L.SENTENCE_ADV[w] or (adv.item and adv.item.phrase and not L.TIME_ADV[w] and not adv.entry.time)
+			local front = { { ja = adv.entry.ja, w = w, sentence = isSent } }
 			for _, f in ipairs(a.node.frontAdv or {}) do front[#front + 1] = f end
 			node.frontAdv = front
 			Add(res, a.stop, node, a.score + 0.1)
 		end
 	end
-	-- "just let me know", "still need tank?": an adverb in front of a command or subjectless fragment
+	-- "just let me know", "still need tank?", "feel free to ask": an adverb in front of a command or fragment
 	if adv and adv.entry and w and L.ASPECT_ADV[w] and not L.TIME_ADV[w] and not L.SENTENCE_ADV[w] then
 		for _, a in ipairs(self:Clause(i + 1)) do
 			if a.node.kind == "imp" or (a.node.kind == "decl" and a.node.implied) then
@@ -2273,7 +2833,8 @@ function P:ClauseFront(i, res)
 				local front = { { ja = adv.entry.ja, w = w, aspect = true } }
 				for _, f in ipairs(a.node.frontAdv or {}) do front[#front + 1] = f end
 				node.frontAdv = front
-				Add(res, a.stop, node, a.score + (a.node.implied and 0.25 or 0.1))
+				local bonus = (adv.item and adv.item.base == "feel free" and a.node.kind == "imp") and 1.2 or (a.node.implied and 0.25 or 0.1)
+				Add(res, a.stop, node, a.score + bonus)
 			end
 		end
 	end
@@ -2311,17 +2872,20 @@ function P:Utterance(i)
 		if n then
 			-- a clause here
 			for _, a in ipairs(self:Clause(idx)) do
-				local parts = {}
-				for k, v in ipairs(n.parts) do parts[k] = v end
-				parts[#parts + 1] = { conj = n.conj, kind = (n.subKind == "sub") and "sub" or "main", clause = a.node, leadConj = n.conj }
-				local cand = { score = n.score + a.score, parts = parts }
-				if not done[a.stop] or cand.score > done[a.stop].score then done[a.stop] = cand end
+				if not (n.subKind == "sub" and (n.conj == "before" or n.conj == "after") and a.node.kind == "imp") then
+					local parts = {}
+					for k, v in ipairs(n.parts) do parts[k] = v end
+					parts[#parts + 1] = { conj = n.conj, kind = (n.subKind == "sub") and "sub" or "main", clause = a.node, leadConj = n.conj }
+					local cand = { score = n.score + a.score, parts = parts }
+					if not done[a.stop] or cand.score > done[a.stop].score then done[a.stop] = cand end
+				end
 			end
-			-- a subordinate clause: "if you need help"
+			-- a subordinate clause: "if you need help" (imperatives do not follow before/after)
 			local sub = self:Has(idx, "CONJ")
 			if sub and sub.kind == "sub" then
 				for _, a in ipairs(self:Clause(idx + 1)) do
-					if a.node.kind == "decl" or a.node.kind == "ynq" or a.node.kind == "there" or a.node.kind == "imp" then
+					local allowImp = not (sub.conj == "before" or sub.conj == "after")
+					if a.node.kind == "decl" or a.node.kind == "ynq" or a.node.kind == "there" or (allowImp and a.node.kind == "imp") then
 						local parts = {}
 						for k, v in ipairs(n.parts) do parts[k] = v end
 						parts[#parts + 1] = { conj = sub.conj, kind = "sub", clause = a.node, word = sub.w, leadConj = n.conj }

@@ -21,7 +21,7 @@ local cases = {
 
 	-- Trade / economy shorthand
 	{ "wts motif 50k pst", "スタイルを50kで売りたいです、ささやいてください" },
-	{ "wtb 200 dreugh wax cod", "ドレウグのワックス×200を代金引換で買いたいです" },
+	{ "wtb 200 dreugh wax cod", "200個のドレウグのワックスを代金引換で買いたいです" },
 	{ "pc on this pls", "これの相場を教えてください" },
 	{ "pc this", "これの相場を教えてください" },
 	{ "pc dreugh wax", "ドレウグのワックスの相場を教えてください" },

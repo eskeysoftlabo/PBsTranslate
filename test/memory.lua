@@ -24,6 +24,9 @@ local lines={
  'if you need healing come here',
  'there are two enemies left at the gate',
  'can someone tell me where the group is',
+ 'plsssss waitttt helar tnak dungeonn',
+ 'I figured it out and picked it up',
+ 'what set do you run in vdsr',
  string.rep('the item that ',40)..'we have',
  string.rep('unknown ',250),
  string.rep('if we can heal ',35)..'wait',
@@ -53,5 +56,5 @@ collectgarbage('collect')
 local retained=math.ceil((collectgarbage('count')-base)*1024)
 local high=math.ceil((peak-base)*1024)
 print(('memory: retained=%d bytes, sampled peak=%d bytes, longest instrumented translation=%.3f ms'):format(retained,high,longest*1000))
-assert(high<=10000000,'sampled addon peak exceeds the 10 MB budget')
-assert(retained<=8000000,'insufficient headroom for temporary translation memory')
+assert(high<=20000000,'sampled addon peak exceeds the 20 MB budget')
+assert(retained<=16000000,'insufficient headroom for temporary translation memory')

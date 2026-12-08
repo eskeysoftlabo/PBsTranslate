@@ -9,9 +9,11 @@ local DIR = HERE .. "/.."
 ENGINE_FILES = {
 	"Conjugate.lua",
 	"Lexicon.lua",
+	"Typo.lua",
 	"Tokenizer.lua",
 	"Grammar.lua",
 	"Semantic.lua",
+	"Context.lua",
 	"ChatEngine.lua",
 	"Syntax.lua",
 	"SyntaxGen.lua",
@@ -21,6 +23,7 @@ ENGINE_FILES = {
 	"dict/Verbs.lua",
 	"dict/Expressions.lua",
 	"dict/ESO.lua",
+	"dict/ChatPhrases.lua",
 	"dict/Cyrodiil.lua",
 	"dict/Irregular.lua",
 }
