@@ -85,7 +85,7 @@ local CASES = {
 	{ "he pulled the boss without waiting for the tank", "彼はタンクを待たずにボスを釣りました" },
 	{ "you can clear this without using any potions", "ポーションを使わずにこれをクリアできます" },
 	{ "sorry for pulling the boss early", "ボスを早く釣ってごめんなさい" },
-	{ "we are busy running a trial right now", "私たちは今すぐ試練を周回するので忙しいです" },
+	{ "we are busy running a trial right now", "私たちは今試練を周回するので忙しいです" },
 	{ "it is no use trying to solo this world boss", "このワールドボスをソロでやってみるのは無駄です" },
 	{ "I can't help laughing at that wipe", "その全滅を笑わずにはいられません" },
 
@@ -134,7 +134,7 @@ local CASES = {
 	{ "synergize the orbs to get your resources back", "あなたの資源をもらうためにオーブのシナジーを使ってください" },
 	{ "roll dodge the cone or you will get one shot", "扇状攻撃をロール回避してください、さもないと一撃で倒されます" },
 	{ "swap to your back bar and refresh your dots", "裏バーに切り替えてください、継続ダメージを更新してください" },
-	{ "we need more penetration for this fight, put on Alkosh", "この戦いのためにもっと貫通が必要です、アルコシュを装備してください" },
+	{ "we need more penetration for this fight, put on Alkosh", "この戦いにはもっと貫通が必要です、アルコシュを装備してください" },
 
 	-- Cycle 37: Pseudo-clefts, wish, shouldn't have <pp>, would rather, it is about time
 	{ "what I mean is that we need more heals", "言いたいのは私たちにもっと回復が必要だということです" },

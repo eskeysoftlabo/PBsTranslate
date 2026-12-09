@@ -27,12 +27,12 @@ local CASES = {
 	{ "All things considered, tonight was a really productive prog night", "すべてを考慮すると、今夜本当に生産的な攻略練習の日でした" },
 	{ "In hindsight, we should have saved barrier for the second wave", "振り返ってみると、2番目の波のために障壁を保存するべきでした" },
 	{ "He can barely clear normal, let alone veteran hard mode", "彼はノーマルをかろうじてクリアできます、ベテランハードモードは言うまでもなく" },
-	{ "This build has insane survivability, not to mention huge cleave damage", "このビルドは正気じゃない生存力を持っています、巨大な対象の周囲も巻き込むダメージはもちろんのこと" },
+	{ "This build has insane survivability, not to mention huge cleave damage", "このビルドはやばい生存力を持っています、巨大な対象の周囲も巻き込むダメージはもちろんのこと" },
 
 	-- Cycle 287: Relative & temporal clauses
 	{ "The next time the boss teleports, stack on the center pillar", "次にボスはテレポートするときは、中央に柱を固まってください" },
 	{ "The last time we ran this trial, we cleared with zero deaths", "前回この試練を周回したときは、デスなしでクリアしました" },
-	{ "All that matters is that everyone has fun and learns the fight", "大事なのはみんなは楽しみを持っていて、戦いを学ぶことだけです" },
+	{ "All that matters is that everyone has fun and learns the fight", "大事なのはみんなは楽しんで、戦いを学ぶことだけです" },
 
 	-- Cycle 288: Endgame Titles & Collectibles
 	{ "Huge congrats on getting Godslayer and Planesbreaker!", "ゴッドスレイヤーとプレインズブレイカーをもらうこと本当におめでとうございます！" },

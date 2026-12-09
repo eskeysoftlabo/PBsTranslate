@@ -31,14 +31,14 @@ local CASES = {
 	{ "If I am being honest, that was our cleanest run all month", "正直に言うと、今月ずっとそれは私たちの一番きれいな周回でした" },
 
 	-- Cycle 237: Modal deduction & expectation
-	{ "He must be lagging really bad right now", "今すぐ彼は本当にひどくラグっているに違いありません" },
+	{ "He must be lagging really bad right now", "今彼は本当にひどくラグっているに違いありません" },
 	{ "The server should be back up by now", "サーバーはもう今頃復旧しているはずです" },
 	{ "That cannot be right, check your penetration stat again", "それは正しくないです、また貫通ステータスを確認してください" },
 	{ "This boss is bound to enrage if we do not push faster", "もし私たちが速く押さなかったら、このボスはきっと発狂するはずです" },
 
 	-- Cycle 238: ESO Trials & Bosses
-	{ "Anyone running Lucent Citadel or Dreadsail Reef tonight?", "誰かが今夜ルーセント城塞かドレッドセイル礁を周回していますか？" },
-	{ "We need a portal team for Cloudrest and Sunspire", "クラウドレストとサンスパイアのためにポータル担当が必要です" },
+	{ "Anyone running Lucent Citadel or Dreadsail Reef tonight?", "今夜誰か、ルーセント城塞かドレッドセイル礁を周回しますか？" },
+	{ "We need a portal team for Cloudrest and Sunspire", "クラウドレストとサンスパイアにはポータル担当が必要です" },
 	{ "Rockgrove and Kyne's Aegis are my favorite twelve-man trials", "ロックグローブとカイネのイージスは私のお気に入りの12人用試練です" },
 	{ "Watch out for the reef guardian portals on Taleria", "タレリアでリーフガーディアンポータルに気をつけてください" },
 	{ "Maw of Lorkhaj and Halls of Fabrication still drop great skins", "モー・オブ・ローカジュとホール・オブ・ファブリケーションがまだすごいスキンを落とします" },
@@ -50,7 +50,7 @@ local CASES = {
 	{ "Let us meet at the outfit station to dye our armor", "外見変更台で私たちの防具を染色するために会いましょう" },
 
 	-- Cycle 240: Participial & prepositional gerund phrases
-	{ "We cleared the whole dungeon without wiping once", "一度全滅せずに全体のダンジョンをクリアしました" },
+	{ "We cleared the whole dungeon without wiping once", "一度全滅せずにダンジョン全体をクリアしました" },
 	{ "On top of the lag, my addons are throwing Lua errors", "ラグに加えて、私のアドオンはLuaエラーを出しています" },
 	{ "Check your gear durability before entering the trial", "試練に入る前に装備の耐久度を確認してください" },
 

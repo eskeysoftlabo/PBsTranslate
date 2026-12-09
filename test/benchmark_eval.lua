@@ -30,8 +30,8 @@ local cases = {
 	{ "normal", "lfm vss normal chill run, all welcome", "メンバー募集中、vSSノーマルまったり周回、誰でも歓迎" },
 	{ "normal", "lf 1t 1h 3dd vdsr prog, link clear", "vDSR攻略練習、タンク1人・ヒーラー1人・DPS3人募集、クリア実績をリンクしてください" },
 	{ "normal", "lf 1t 2dd vka normal", "vKAノーマル、タンク1人・DPS2人募集" },
-	{ "normal", "need 1 more dps for vet daily pledge", "ベテランデイリー誓約のためにあと1人のDPSが必要です" },
-	{ "normal", "still need a healer for vet dungeon?", "まだベテランダンジョンのためにヒーラーが必要ですか？" },
+	{ "normal", "need 1 more dps for vet daily pledge", "ベテランデイリー誓約にはあと1人のDPSが必要です" },
+	{ "normal", "still need a healer for vet dungeon?", "まだベテランダンジョンにはヒーラーが必要ですか？" },
 	{ "normal", "anyone up for random normal?", "誰かランダムノーマルダンジョンに行きませんか？" },
 	{ "normal", "anyone up for vma?", "誰かvMAに行きませんか？" },
 	{ "normal", "first time in this dungeon, any tips?", "このダンジョンは初めてです、何かコツはありますか？" },
@@ -57,7 +57,7 @@ local cases = {
 
 	-- C. Cyrodiil / PvP
 	{ "cyro", "need wall repairs at roe inner", "ローベック砦の内門で壁修理が必要です" },
-	{ "cyro", "drop oils on the breach", "突破口に燃え盛る油を置いてください" },
+	{ "cyro", "drop oils on the breach", "突破口に燃え盛る油を設置してください" },
 	{ "cyro", "they are breaching the inner wall", "彼らは内壁を突破しています" },
 	{ "cyro", "push out and clear the rams", "押し出してください、破城槌を破壊してください" },
 	{ "cyro", "scroll is moving towards brk", "星霜の書はブルーロード砦の方へ動いています" },

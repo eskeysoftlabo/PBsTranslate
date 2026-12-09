@@ -47,7 +47,7 @@ local CASES = {
 	{ "Thank you so much for the free bite!", "本当に無料の噛みつきありがとうございます！" },
 
 	-- Cycle 109: Raid leader calls & strategy reviews
-	{ "Watch your positioning and tighten up the stack on the boss", "あなたの位置取りを見てください、ボスで固まりを詰めてください" },
+	{ "Watch your positioning and tighten up the stack on the boss", "位置取りを見てください、ボスで固まりを詰めてください" },
 	{ "Save your ult for the execute burn at 25%", "25%で処刑フェーズのバーンのためにアルティメットを温存してください" },
 	{ "Spread out for the mechanics, then stack back up immediately", "ギミックのために散ってください、それから、すぐに再び固まってください" },
 	{ "Focus the priority target first before touching the boss", "先にボスに触る前に優先目標を集中攻撃してください" },
@@ -57,7 +57,7 @@ local CASES = {
 	{ "Let's reset and pull again after everyone rebuffs", "みんながバフをかけ直した後で、リセットしましょう、また引いてください" },
 
 	-- Cycle 110: Fractions, multipliers, sequences & groupings
-	{ "About one third of the guild is online right now", "今すぐギルドの約3分の1はオンラインです" },
+	{ "About one third of the guild is online right now", "今ギルドの約3分の1はオンラインです" },
 	{ "Two thirds of the boss health is already gone", "ボス体力の3分の2はもう奪われています" },
 	{ "Three quarters of the players are running oakensorc", "プレイヤーの4分の3はオーケンソサを使っています" },
 	{ "The first half of the fight is easy, the second half is brutal", "戦いの前半は簡単です、後半は残忍です" },
@@ -91,7 +91,7 @@ local CASES = {
 	-- Cycles 113-114: Cross-domain stress test & naturalness audit
 	{ "Good attempt everyone, phase 1 was super clean", "いい試み、みんな、フェーズ1はとてもきれいでした" },
 	{ "My game keeps stuttering", "私のゲームはカクつき続けます" },
-	{ "In short, we need 1 tank and 2 dps for vDSR prog tonight at 9 pm EST, discord required, mic optional", "要するに、今夜午後9時(EST)にvDSR攻略練習のためにタンク1人とDPS2人が必要です、Discord必須、マイク任意" },
+	{ "In short, we need 1 tank and 2 dps for vDSR prog tonight at 9 pm EST, discord required, mic optional", "要するに、今夜午後9時(EST)にvDSR攻略練習にはタンク1人とDPS2人が必要です、Discord必須、マイク任意" },
 	{ "Is there any chance we can take a five minute break?", "5分の休憩を取れる可能性はありますか？" },
 }
 

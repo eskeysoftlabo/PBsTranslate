@@ -33,7 +33,7 @@ local PVE_CASES = {
 	{ "Hold on, my cat just walked across my keyboard haha", "ちょっと待って、私の猫はさっき私のキーボードの向こうに歩きました、(笑)" },
 	{ "I have been farming this dungeon all day and still no dagger drop", "このダンジョンを一日中周回しています、まだダガードロップがありません" },
 	{ "Sorry I missed the invite, I was in a loading screen", "ごめんなさい、招待を逃しました、ロード画面にいました" },
-	{ "Anyone know where the luxury furnisher is this weekend?", "誰かが今週末高級家具商人がどこにいるか知っていますか？" },
+	{ "Anyone know where the luxury furnisher is this weekend?", "誰か、今週末高級家具商人がどこにいるか知っていますか？" },
 	{ "Not sure why my skills are not firing, might be server lag", "私のスキルがなぜ発動していないか分かりません、サーバーラグかもしれません" },
 	{ "Can someone link the build guide in Discord?", "誰か、Discordでビルドガイドをリンクしてもらえますか？" },
 }
@@ -46,7 +46,7 @@ end
 -- Cycle 438: Cyrodiil live stress audit
 local CYRO_CASES = {
 	{ "red zerg incoming from south gate, man the oils!", "南の門からパクトの大集団インカミング、油を使ってください！" },
-	{ "we need a forward camp behind the keep right now", "今すぐ砦の後ろで前線キャンプが必要です" },
+	{ "we need a forward camp behind the keep right now", "今砦の後ろで前線キャンプが必要です" },
 	{ "anyone got a spare siege repair kit? wall is at 15 percent", "誰かが予備の攻城修理キットを持っていますか？壁は15パーセントにあります" },
 	{ "lfg smallscale or bomber group, x", "グループメンバーを探している、少人数戦かボマーグループ、グループを探しています" },
 }

@@ -22,7 +22,7 @@ end
 
 local CASES = {
 	-- Cycle 156: Modal + progressive / passive perfect
-	{ "He must be lagging hard right now, he is standing still in red", "今すぐ彼は一生懸命ラグっているに違いありません、彼は赤でじっと立っています" },
+	{ "He must be lagging hard right now, he is standing still in red", "今彼は一生懸命ラグっているに違いありません、彼は赤でじっと立っています" },
 	{ "She might be running a different setup on her back bar", "彼女は彼女の裏バーに異なる構成を使っているかもしれません" },
 	{ "We are supposed to be stacking on the left side during phase 2", "左側にフェーズ2の間固まっていることになっています" },
 	{ "I will be farming vBRP all weekend if anyone wants to join", "もし誰かが参加したかったら、vBRPを週末ずっと周回しています" },
@@ -68,7 +68,7 @@ local CASES = {
 	{ "Be careful not to roll dodge off the edge of the platform!", "プラットフォームの端を離れてロール回避しないように気をつけてください！" },
 	{ "Try not to stand in the red circles during the execute phase", "低体力時のとどめフェーズの間赤い範囲内に立たないようにしてください" },
 	{ "Make sure not to pull the boss before everyone is ready", "みんなが準備できる前に、必ずボスを釣らないようにしてください" },
-	{ "Rather than wasting gold on motifs, save up for gold mats", "スタイルでゴールドを無駄にするより、ゴールド素材のために貯めておいてください" },
+	{ "Rather than wasting gold on motifs, save up for gold mats", "スタイルでゴールドを無駄にするより、ゴールド素材のために貯金してください" },
 }
 
 for _, c in ipairs(CASES) do

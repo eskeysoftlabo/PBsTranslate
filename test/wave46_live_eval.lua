@@ -30,7 +30,7 @@ local CYRO_CASES = {
 	{ "They heal more than I can dmg", "私はダメージを与えられる以上に彼らは回復します" },
 	{ "He not a bad player plus he a Dk lol", "彼は悪いプレイヤーではありません、しかも、彼はドラゴンナイトです、(笑)" },
 	{ "She not a bad healer plus she a warden", "彼女は悪いヒーラーではありません、しかも、彼女はワーデンです" },
-	{ "Never said he was", "彼がそうだったと言いませんでした" },
+	{ "Never said he was", "一度も彼がそうだったと言いませんでした" },
 	{ "come 2 ram pls", "破城槌に来てください" },
 	{ "go 2 chal", "チャルマン砦に行ってください" },
 	{ "Big shoutout to whoever has the keeps walls 100%", "砦壁100%を持っている人に心から感謝します" },
@@ -41,7 +41,7 @@ local CYRO_CASES = {
 	{ "Is Drip still at brin", "Dripはまだブリンドル砦にいますか" },
 	{ "Is he still in cyro?", "彼はまだシロディールにいますか？" },
 	{ "im at roe rss", "ローベック砦の資源拠点にいます" },
-	{ "I have only battle ground healers, never tried for a cyro one", "バトルグラウンドヒーラーだけがいます、シロディール用のものを狙いませんでした" },
+	{ "I have only battle ground healers, never tried for a cyro one", "バトルグラウンドヒーラーだけがいます、一度もシロディール用のものを狙いませんでした" },
 }
 
 T.SetCyrodiilPriority(true)

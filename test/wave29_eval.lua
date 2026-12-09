@@ -32,8 +32,8 @@ local CASES = {
 	{ "If it were not for that clutch barrier, we would have wiped", "その神がかった障壁がなかったら、全滅したでしょう" },
 
 	-- Cycle 278: Scribing, Grimoires & Luminous Ink
-	{ "Anyone farming luminous ink for scribing grimoires today?", "誰かが今日書記グリモアのためにルミナスインクを周回していますか？" },
-	{ "Try running banner bearer and soul burst with class mastery", "クラスマスタリーでバナーベアラーとソウルバーストを使うことを試してください" },
+	{ "Anyone farming luminous ink for scribing grimoires today?", "今日誰かが書記グリモアのためにルミナスインクを周回していますか？" },
+	{ "Try running banner bearer and soul burst with class mastery", "クラスマスタリーでバナーベアラーとソウルバーストを使ってみてください" },
 	{ "Shield throw and traveling knife are awesome scribing skills", "シールドスローと旅するナイフはすごい書記スキルです" },
 	{ "I just unlocked the purple skill style for wall of elements", "さっき属性の壁のために紫スキルスタイルを解除しました" },
 
@@ -43,7 +43,7 @@ local CASES = {
 	{ "Drop glacial colossus right before the burn phase starts", "集中攻撃フェーズが始まる直前に、氷河のコロッサスを撃ってください" },
 
 	-- Cycle 280: Coaching, tips & encouragement
-	{ "Have you tried swapping to a lightning staff on your back bar?", "裏バーで稲妻の杖に切り替えることを試しましたか？" },
+	{ "Have you tried swapping to a lightning staff on your back bar?", "裏バーで稲妻の杖に切り替えてみましたか？" },
 	{ "Just a heads up, the boss enrages after eight minutes", "念のためお知らせすると、ボスは8分の後で発狂します" },
 	{ "Keep in mind that this dungeon has a secret boss behind the waterfall", "このダンジョンは滝の後ろで隠しボスを持っていることを覚えておいてください" },
 
@@ -51,7 +51,7 @@ local CASES = {
 	{ "Check your mail, I just sent the potions and food", "メールを確認してください、さっきポーションと料理を送りました" },
 	{ "Sorry my inbox was full, can you resend that mail?", "ごめんなさい、私の受信箱はいっぱいでした、そのメールを再送してもらえますか？" },
 	{ "Overland sets are bind on equip so you can sell them at guild traders", "フィールドセットは装備時に譲渡不可なので、ギルドトレーダーで彼らを売れます" },
-	{ "What is the going rate for luminous ink right now?", "今すぐ現在の相場はルミナスインクのために何ですか？" },
+	{ "What is the going rate for luminous ink right now?", "今現在の相場はルミナスインクのために何ですか？" },
 }
 
 for _, c in ipairs(CASES) do

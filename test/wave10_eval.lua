@@ -30,7 +30,7 @@ local CASES = {
 	{ "if so, we should finish our weekly trials tonight", "もしそうなら、今夜毎週の試練を終わらせるべきです" },
 	{ "if not, we can just do random dungeons instead", "もしそうでなければ、ちょうどランダムなダンジョンを代わりにできます" },
 	{ "I am not really into PvP, I prefer PvE", "PvPはあまり好きではありません、PvEを好みます" },
-	{ "I am not much of a tank, I usually play dps", "たいしたタンクではありません、普段DPSを遊びます" },
+	{ "I am not much of a tank, I usually play dps", "たいしたタンクではありません、普段DPSをプレイします" },
 	{ "I love running vSS. so do I!", "vSSを周回するのが大好きです。私もです！" },
 	{ "I have not cleared vSE HM yet. neither have I.", "まだvSEハードモードをクリアしていません。私も同じです。" },
 	{ "he is not only a great tank but also a great raid lead", "彼がすごいタンクなだけでなく、彼はすごいレイドリーダーです" },
@@ -54,7 +54,7 @@ local CASES = {
 	-- Cycle 89
 	{ "I should have brought more tri-stat potions", "もっと3種回復ポーションを持ってくるべきでした" },
 	{ "you should not have pulled the boss so early", "そんなに早くボスを引くべきではありませんでした" },
-	{ "I used to main stamina nightblade back in the day", "以前はスタミナナイトブレードを昔はメインで使いました" },
+	{ "I used to main stamina nightblade back in the day", "以前はスタミナナイトブレードを昔はメインで使っていました" },
 
 	-- Cycle 90
 	{ "this set is by no means bad for beginners", "このセットは初心者に決して悪くないです" },
@@ -64,8 +64,8 @@ local CASES = {
 	{ "it is next to impossible to solo that world boss", "そのワールドボスをソロでやるのはほとんど不可能です" },
 	{ "this new trial is nothing like the old ones", "この新しい試練は古いものとはまったく違います" },
 	{ "we are way ahead of schedule tonight", "今夜私たちははるかに予定より早いです" },
-	{ "he is a whole lot faster than our old tank", "彼は私たちの古いタンクよりはるかに速いです" },
-	{ "this build is nowhere near meta, but it is fun", "このビルドは流行には程遠いです、それは楽しいです" },
+	{ "he is a whole lot faster than our old tank", "彼は私たちの古いタンクよりずっと速いです" },
+	{ "this build is nowhere near meta, but it is fun", "このビルドはメタには程遠いです、それは楽しいです" },
 
 	-- Cycle 91
 	{ "what is the fastest way to power level a new alt?", "新しいサブキャラをパワーレベリングする一番速い方法は何ですか？" },
@@ -82,7 +82,7 @@ local CASES = {
 	-- Cycle 93
 	{ "last night our prog team finally cleared vDSR HM! we had been stuck on Taleria for almost a month, so everyone was screaming on voice chat.", "昨夜私たちの攻略練習チームはついにvDSRハードモードをクリアしました！私たちはほぼ1か月間タレリアで詰まっていました、だから、みんなはボイスチャットで叫んでいました。" },
 	{ "I spent three hours farming vBRP for the perfected daggers, and on the very last run my friend got them and traded them to me. best guild ever!", "パーフェクトダガーのためにvBRPを周回するのに、3時間使いました、そして、本当に最後の周回で私の友達は彼らを手に入れて、私に彼らと取引しました。今までで一番いいギルド！" },
-	{ "thanks everyone for the super smooth run tonight! we even got the speed run and no death on our first try. see you all next week!", "皆さんありがとう、今夜すごい滑らかな周回用の！さえ最初の挑戦でスピードランとノーデスを手に入れました。皆さんまた来週！" },
+	{ "thanks everyone for the super smooth run tonight! we even got the speed run and no death on our first try. see you all next week!", "皆さん、今夜のとても滑らかな周回ありがとう！さえ最初の挑戦でスピードランとノーデスを手に入れました。皆さんまた来週！" },
 
 	-- Cycle 94: @AccountID protection
 	{ "@Player_Name-123 can you rez me pls?", "@Player_Name-123、私を蘇生してもらえますか？" },

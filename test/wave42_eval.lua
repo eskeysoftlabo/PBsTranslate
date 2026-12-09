@@ -34,7 +34,7 @@ local CASES = {
 	{ "Align the mirrors before the beam hits the center", "光線が中央を叩く前に、鏡を揃えてください" },
 	{ "Focus the orbs before they reach the boss!", "彼らがボスに届く前に、オーブに集中してください！" },
 	{ "Kill the sharks and stay out of the whirlpool", "サメを倒してください、渦潮から離れてください" },
-	{ "Swap sides when the boss teleports across the room", "ボスが部屋の向こうにテレポートするとき、左右を入れ替えてください" },
+	{ "Swap sides when the boss teleports across the room", "ボスが部屋の向こうにテレポートしたら、左右を入れ替えてください" },
 	{ "Portal is clear, coming back upstairs now!", "ポータルはクリアです、今上の階へ戻ってきています！" },
 	{ "Do not push boss yet, finish the mini first", "まだボスを押さないでください、先に中ボスを終わらせてください" },
 	{ "Watch out for the lightning chain, spread five meters apart", "雷の連鎖に気をつけてください、散開、5メートル離れて" },

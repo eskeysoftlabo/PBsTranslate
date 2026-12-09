@@ -30,17 +30,17 @@ local CASES = {
 	-- Cycle 357: Potions, runes & materials
 	{ "WTB 5 potent nirncrux and 2 fortified nirncrux, COD me", "5個の強力なニルンクルクスと2個の強化ニルンクルクスを買いたいです、代金引換で送ってください" },
 	{ "How much for a full stack of tri-pots or spell crit pots?", "3種回復ポーションか呪文クリティカルポーションの最大数までまとまったアイテムはいくらですか？" },
-	{ "I need weapon crit pots and immovability pots for Cyrodiil tonight", "今夜シロディールのために武器クリティカルポーションと行動妨害耐性ポーションが必要です" },
+	{ "I need weapon crit pots and immovability pots for Cyrodiil tonight", "今夜シロディールには武器クリティカルポーションと行動妨害耐性ポーションが必要です" },
 	{ "Does anyone have extra heroism pots or hakeijo runes for sale?", "誰か販売のために追加の勇壮ポーションかハケイジョのルーンを持っていますか？" },
 
 	-- Cycle 358: Causative & mail flow
 	{ "I got my sword upgraded to gold by a guild crafter", "剣にギルドクラフターで金強化してもらいました" },
 	{ "He had his gear golded out before the trial", "彼は試練の前に彼の装備を金強化してもらいました" },
-	{ "Let me get that crafted for you right away", "すぐに私にあなたのためにそれをクラフトさせてください" },
+	{ "Let me get that crafted for you right away", "すぐにあなたのためにそれをクラフトさせてください" },
 	{ "Just mail me the mats and I will send the gear right back", "ちょうど私に素材をメールで送ります、すぐに装備を送り返します" },
 
 	-- Cycle 359: Trade idioms & safety
-	{ "That motif page is going for 200k on the guild traders right now", "今すぐそのモチーフページはギルドトレーダーで200kで取引されています" },
+	{ "That motif page is going for 200k on the guild traders right now", "今そのモチーフページはギルドトレーダーで200kで取引されています" },
 	{ "Watch out for scammers asking for gold up front", "ゴールドを前払いで求めている詐欺師に気をつけてください" },
 	{ "Make sure you lock your gear so you do not decon it by mistake", "それを間違って分解しないように、装備をロックするようにしてください" },
 }

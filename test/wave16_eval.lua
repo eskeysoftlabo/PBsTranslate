@@ -23,7 +23,7 @@ end
 local CASES = {
 	-- Cycle 146: Aspectual & phrasal flow
 	{ "The boss is about to enrage, burn it down now!", "ボスは発狂するところです、それを一気に倒してください、今！" },
-	{ "Let's get back to farming once the server comes back up", "サーバーが復旧するとき、周回することに戻りましょう" },
+	{ "Let's get back to farming once the server comes back up", "サーバーが復旧したら、周回することに戻りましょう" },
 	{ "Feel free to drop by my house anytime to use the dummy", "気軽に火力測定ダミーを使うために私の家に立ち寄ってください、いつでもどうぞ" },
 	{ "Let's pick up where we left off tomorrow night", "明日の夜前回の続きから再開しましょう" },
 	{ "Go ahead and pull whenever the tank is ready", "タンクが準備できるときはいつでも、そのまま引いてください" },
@@ -43,7 +43,7 @@ local CASES = {
 	-- Cycle 148: ESO mythics, monster sets & keys
 	{ "I spent 20 undaunted keys on mystery coffers and still didn't get the medium shoulder!", "謎の保管箱でアンドーンテッドの鍵×20を使って、まだ中装の肩装備を手に入れませんでした！" },
 	{ "The monster mask only drops on veteran difficulty", "モンスターマスクはベテラン難易度にドロップします" },
-	{ "Velothi Ur-Mage's Amulet is best in slot for arcanist right now", "今すぐヴェロシのウア魔術師のアミュレットはアルカニストのために最強装備です" },
+	{ "Velothi Ur-Mage's Amulet is best in slot for arcanist right now", "今ヴェロシのウア魔術師のアミュレットはアルカニストのために最強装備です" },
 	{ "Should I run Harpooner's Wading Kilt or Mora's Whispers for parsing?", "ダミー相手の火力測定のために銛打ちのウェーディングキルトかモラの囁きを使うべきですか？" },
 	{ "Sea-Serpent's Coil and Markyn Ring are super popular in PvP", "海蛇のコイルとマーキン指輪はPvPでとても人気です" },
 	{ "Death Dealer's Fete gives huge max stats in long fights", "デスディーラーの祝宴は長い戦いで巨大な最大ステータスをあげます" },

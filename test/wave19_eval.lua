@@ -27,7 +27,7 @@ local CASES = {
 	{ "I had my armor crafted by a guildmate yesterday", "昨日ギルドメンバーで防具をクラフトしてもらいました" },
 	{ "That dungeon is definitely worth running for the monster mask", "そのダンジョンは絶対にモンスターマスクのために周回する価値があります" },
 	{ "I wasted an hour waiting in the dungeon finder queue", "ダンジョンファインダーのキューで待つのに、1時間無駄にしました" },
-	{ "We got our whole group wiped by a single lag spike!", "一つのラグスパイクで全体のグループを全滅されました！" },
+	{ "We got our whole group wiped by a single lag spike!", "一つのラグスパイクでグループ全体を全滅しました！" },
 
 	-- Cycle 177: Opinions, agreement & conjecture
 	{ "I completely agree with you about the new set", "完全に新しいセットについてあなたに同意します" },
@@ -42,7 +42,7 @@ local CASES = {
 	-- Cycle 178: ESO Plus, Endeavors, Assistants & PTS
 	{ "Remember to do your daily endeavors and weekly endeavors for Seals of Endeavor!", "忘れずに努力の証のために毎日のエンデバーと毎週のエンデバーをしてください！" },
 	{ "I am waiting for the next crown sale before buying extra armory slots", "追加の武装スロットを買う前に次のクラウンセールを待っています" },
-	{ "Did anyone test the new trial sets on the PTS yet?", "誰か、まだPTSで新しい試練セットをテストしましたか？" },
+	{ "Did anyone test the new trial sets on the PTS yet?", "誰か、もうPTSで新しい試練セットをテストしましたか？" },
 	{ "They just deployed a hotfix for the dungeon finder crash", "彼らはさっきダンジョンファインダークラッシュのために緊急修正を適用しました" },
 	{ "I need one more character slot so I can make an arcanist tank", "あとキャラクタースロット×1が必要ですので、アルカニストタンクを作れます" },
 	{ "You get double bank space and the craft bag with ESO Plus", "ESO Plusで二倍の銀行容量とクラフトバッグを手に入れます" },
@@ -60,7 +60,7 @@ local CASES = {
 	{ "Since when did they change the drop rate on that lead?", "彼らはその手がかりでいつからドロップ率を変えましたか？" },
 	{ "How long ago did the world boss die?", "ワールドボスはどのくらい前に死にましたか？" },
 	{ "How often does the luxury furnisher show up?", "高級家具商人はどのくらいの頻度で来ますか？" },
-	{ "How many more runs do we need for the achievement?", "実績のためにあといくつの周回が必要ですか？" },
+	{ "How many more runs do we need for the achievement?", "実績にはあといくつの周回が必要ですか？" },
 
 	-- Cycles 181-184: Role-split calls & encouragement
 	{ "Tanks grab the side bosses, healers stay center, dps burn the main boss!", "タンクがサイドボスを掴みます、ヒーラーが中央にいます、DPSはメインのボスを一気に削ります！" },
@@ -69,7 +69,7 @@ local CASES = {
 	{ "That's rough, better luck next time!", "それはきついですね、次はうまくいくといいですね！" },
 	{ "Don't beat yourself up, everyone messes up that mechanic at first", "自分を責めないでください、みんなはそのギミックを最初は失敗します" },
 	{ "Hey, it's just a game, take a breather and we'll try again tomorrow", "やあ、たかがゲームですから、少し息抜きしてください、明日また試します" },
-	{ "I'm so tilted right now, we wiped at 0.5% on hard mode!", "今すぐ私はとてもイライラしています、私たちは0.5%でハードモードで全滅しました！" },
+	{ "I'm so tilted right now, we wiped at 0.5% on hard mode!", "今私はとてもイライラしています、私たちは0.5%でハードモードで全滅しました！" },
 	{ "Hang in there, the last 10% is always the hardest part", "頑張って耐えてください、最後の10%はいつも一番難しい部分です" },
 }
 

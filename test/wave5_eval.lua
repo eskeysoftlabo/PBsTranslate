@@ -28,15 +28,15 @@ local CASES = {
 	{ "can you show me how to do this mechanic?", "このギミックのやり方を教えてもらえますか？" },
 	{ "why don't we try hard mode tonight?", "今夜ハードモードを試しませんか？" },
 	{ "why don't you switch to a healer?", "ヒーラーに切り替えてみませんか？" },
-	{ "what else do we need for this trial?", "この試練のために他に何が必要ですか？" },
-	{ "who else is coming to the raid?", "他に誰がレイドに来ていますか？" },
+	{ "what else do we need for this trial?", "この試練には他に何が必要ですか？" },
+	{ "who else is coming to the raid?", "他に誰がレイドに向かっていますか？" },
 	{ "where else can I farm this lead?", "他にどこでこの手がかりを集められますか？" },
 	{ "how many more people do we need?", "あと何人の人々が必要ですか？" },
 	{ "which one of these sets is better for pvp?", "これらのセットのうちどれがPvPにもっと良いですか？" },
 	{ "what kind of build are you running?", "どんなビルドを使っていますか？" },
 
 	-- Cycle 40: Quantities, ranges & frequencies
-	{ "you need at least 80k dps for this trial", "この試練のために少なくとも80kDPSが必要です" },
+	{ "you need at least 80k dps for this trial", "この試練には少なくとも80kDPSが必要です" },
 	{ "it will take at most 20 minutes", "最大20分かかります" },
 	{ "fewer than 5 people signed up for the raid", "5人未満がレイドのために登録しました" },
 	{ "the raid is between 8 and 10 pm", "レイドは8と午後10時の間にあります" },
@@ -53,8 +53,8 @@ local CASES = {
 	{ "in other words, don't stand in stupid", "言い換えると、危険範囲に立たないでください" },
 
 	-- Cycle 42: Adjective + preposition collocations & thanks for being
-	{ "we are short on healers right now", "今すぐ私たちはヒーラーが不足しています" },
-	{ "this build is capable of hitting 100k dps", "このビルドは100k DPSを叩くことができます" },
+	{ "we are short on healers right now", "今私たちはヒーラーが不足しています" },
+	{ "this build is capable of hitting 100k dps", "このビルドは100k DPSを出すことができます" },
 	{ "thanks for being patient with a new tank", "新しいタンクと我慢強くていてくれてありがとう" },
 	{ "he got mad at the healer for no reason", "彼はヒーラーに理由もなく怒りました" },
 	{ "I am jealous of your radiant apex mount", "あなたのラディアントアペックスマウントがうらやましいです" },

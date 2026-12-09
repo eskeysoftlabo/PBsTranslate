@@ -29,7 +29,7 @@ local CASES = {
 
 	-- Cycle 397: Casual chat reactions & slang
 	{ "Hard pass on that dungeon, I hate the last boss", "そのダンジョンは絶対パスします、最終ボスが嫌いです" },
-	{ "Say less, I am already porting to you", "分かった、もうあなたにテレポートしています" },
+	{ "Say less, I am already porting to you", "分かった、もうあなたのところにテレポートしています" },
 	{ "No cap, that was the smoothest run all week", "嘘じゃないよ、それは一週間ずっと一番滑らかな周回でした" },
 	{ "Big oof, we wiped at 1 percent!", "うわ、痛すぎる、1パーセントで全滅しました！" },
 	{ "My b, I forgot to slot taunt on my back bar", "私のミスです、裏バーで挑発をセットするのを忘れました" },

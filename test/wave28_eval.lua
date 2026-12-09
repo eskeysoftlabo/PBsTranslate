@@ -41,7 +41,7 @@ local CASES = {
 
 	-- Cycle 269: Guild Social Events & Fashion
 	{ "Our guild is hosting a fashion contest and raffle night on Saturday", "私たちのギルドは土曜日にファッションコンテストと抽選会ナイトを主催しています" },
-	{ "Anyone joining the world boss train or skyshard hunt in Craglorn?", "誰かがクラグローンにワールドボス周回ツアーかスカイシャード探しに参加していますか？" },
+	{ "Anyone joining the world boss train or skyshard hunt in Craglorn?", "誰かがクラグローンでワールドボス周回ツアーかスカイシャード探しに参加していますか？" },
 	{ "I bought an extra outfit slot and some cool body markings", "余分外見枠とかっこいいボディマーキングを買いました" },
 
 	-- Cycle 270: Intensifiers & softenings

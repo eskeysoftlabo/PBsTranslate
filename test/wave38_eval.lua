@@ -42,7 +42,7 @@ local CASES = {
 
 	-- Cycle 369: Combat reactions & clear calls
 	{ "Do not stand behind the tank, watch out for the cleave", "タンクの後ろに立たないでください、範囲巻き込み攻撃に気をつけてください" },
-	{ "Everyone drop block after the heavy attack lands", "重攻撃が着弾した後で、みんな、ブロックを解除してください" },
+	{ "Everyone drop block after the heavy attack lands", "みんな、重攻撃が着弾した後で、ブロックを解除してください" },
 	{ "Roll dodge the red cone or you will get one shot", "赤い扇状攻撃をロール回避してください、さもないと一撃で倒されます" },
 	{ "Good recovery everyone, clean clear!", "ナイスリカバリー、みんな、綺麗なクリア！" },
 }

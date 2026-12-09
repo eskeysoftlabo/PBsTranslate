@@ -34,7 +34,7 @@ local CASES = {
 	{ "in fact, this set is even stronger than Relequen", "実際、このセットはレレクエンよりさらに強いです" },
 	{ "from now on let's stack on the boss", "これからは、ボスに固まりましょう" },
 	{ "from time to time the server lags out", "ときどき、サーバーはラグ落ちします" },
-	{ "I can't afford to gold out all my gear right now", "今すぐ私のすべての装備を金強化する余裕がありません" },
+	{ "I can't afford to gold out all my gear right now", "今私のすべての装備を金強化する余裕がありません" },
 	{ "no matter where you stand, you still take damage", "どこにあなたが立っても、まだダメージを受けます" },
 	{ "no matter who joins, we will explain the mechs", "誰が参加しても、ギミックを説明します" },
 	{ "believe it or not, I got the lead on my first try", "信じられないかもしれませんが、最初の挑戦で手がかりを手に入れました" },
@@ -48,7 +48,7 @@ local CASES = {
 	{ "there is nothing left to do in this zone", "このゾーンですることは何も残っていません" },
 	{ "the healer had nowhere to go during the AoE", "ヒーラーは範囲攻撃の間行く場所がどこにもありませんでした" },
 	{ "I cannot even see the boss through all the effects", "すべての効果を通ってボスすら見られません" },
-	{ "you don't even need a mythic for this build", "このビルドのために神話アイテムすら必要ではありません" },
+	{ "you don't even need a mythic for this build", "このビルドには神話アイテムすら必要ではありません" },
 
 	-- Cycle 48
 	{ "my bad, I forgot to block the heavy", "私のミスです、重攻撃をブロックするのを忘れました" },
@@ -61,10 +61,10 @@ local CASES = {
 	{ "hats off to the tank for holding everything", "全部を持ってくれたタンクに脱帽です" },
 
 	-- Cycle 49
-	{ "by the time we got there, the keep had already flipped", "私たちがそこに着いた頃には、砦はもう切り替わりました" },
+	{ "by the time we got there, the keep had already flipped", "私たちがそこに着いた頃には、砦はもう奪われました" },
 	{ "been trying to get this motif all week", "このスタイルを一週間ずっと手に入れようとしています" },
-	{ "I was going to play tank, but we already have two", "私はタンクを遊ぶつもりでした、私たちはもう2つのを持っています" },
-	{ "he has been playing ESO since launch", "彼はリリースからESOを遊んでいます" },
+	{ "I was going to play tank, but we already have two", "私はタンクをプレイするつもりでした、私たちはもう2つのを持っています" },
+	{ "he has been playing ESO since launch", "彼はリリースからESOをプレイしています" },
 	{ "I will be running dungeons all evening", "ダンジョンを一晩中周回しています" },
 	{ "ever since the last update, my fps keeps dropping", "それ以来ずっと、前回のアップデート、私のFPSは下がり続けます" },
 	{ "we are finally starting to get the hang of this phase", "ついにこの段階をコツをつかみ始めています" },
@@ -80,7 +80,7 @@ local CASES = {
 
 	-- Cycle 51
 	{ "AD emp push on Chalman, all hands on deck!", "チャルマン砦にドミニオンの皇帝狙い攻勢、総員配置についてください！" },
-	{ "make sure to run immov pots in Cyrodiil", "必ずシロディールに行動妨害耐性ポーションを使ってください" },
+	{ "make sure to run immov pots in Cyrodiil", "必ずシロディールで行動妨害耐性ポーションを使ってください" },
 	{ "purge now, we are covered in plaguebreak!", "今浄化してください、私たちは疫病爆発で覆われています！" },
 	{ "barrier is up, push through the breach!", "障壁は発動しています、突破口を押し切ってください！" },
 	{ "take the resources first to cut off their transitus", "先に彼らのトランシタスの祠を遮断するために資源を取ってください" },

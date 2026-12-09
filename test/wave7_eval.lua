@@ -27,7 +27,7 @@ end
 
 local CASES = {
 	-- Cycle 56
-	{ "he must be lagging right now", "今すぐ彼はラグっているに違いありません" },
+	{ "he must be lagging right now", "今彼はラグっているに違いありません" },
 	{ "you ought to repair your gear before we pull", "私たちが引く前に、装備を修理するべきです" },
 	{ "you might want to slot a damage shield", "ダメージシールドをセットした方がいいです" },
 	{ "we are better off skipping the first boss", "最初のボスを飛ばした方がいいです" },
@@ -50,7 +50,7 @@ local CASES = {
 	{ "be careful not to pull the adds", "雑魚を釣らないように気をつけてください" },
 	{ "I told him not to trigger hard mode", "彼にハードモードを引き起こさないように言いました" },
 	{ "make sure not to step on the mines", "必ず地雷を踏まないようにしてください" },
-	{ "do not hesitate to ask if you need help", "もしあなたに助けが必要だったら、聞くことをためらわないでください" },
+	{ "do not hesitate to ask if you need help", "もしあなたに助けが必要だったら、聞くのをためらわないでください" },
 	{ "do not bother repairing yet", "わざわざまだ修理する必要はありません" },
 
 	-- Cycle 60
@@ -58,7 +58,7 @@ local CASES = {
 	{ "he is the fastest runner on the team", "彼はチームで一番速いランナーです" },
 	{ "normal vSS is not as hard as people say", "普通なvSSは人々が言うほど難しくないです" },
 	{ "this dungeon is not as bad as I thought", "このダンジョンは私が思ったほど悪くないです" },
-	{ "this build is just as strong as the meta one", "このビルドはちょうど流行のものと同じくらい強いです" },
+	{ "this build is just as strong as the meta one", "このビルドはちょうどメタのものと同じくらい強いです" },
 	{ "he is wearing the exact same set as me", "彼は私とまったく同じセットを装備しています" },
 	{ "we have the same raid schedule as last month", "先月と同じレイド予定を持っています" },
 	{ "the more damage you do, the faster it dies", "もっとダメージを与えるほど、それはもっと速く死にます" },
@@ -67,11 +67,11 @@ local CASES = {
 	{ "she is easily the best healer I know", "彼女は間違いなく私が知っている一番いいヒーラーです" },
 
 	-- Cycle 61
-	{ "I am working on my rotation right now", "今すぐスキル回しに取り組んでいます" },
+	{ "I am working on my rotation right now", "今スキル回しに取り組んでいます" },
 	{ "I have to disagree with that build choice", "そのビルド選択に反対しなければなりません" },
 	{ "stop complaining about the nerf", "弱体化に文句を言わないでください" },
 	{ "the trial consists of three main bosses", "試練はメインのボス3人から成り立ちます" },
-	{ "the whole group benefits from major courage", "全体のグループは勇気(強)から恩恵を受けます" },
+	{ "the whole group benefits from major courage", "グループ全体は勇気(強)から恩恵を受けます" },
 	{ "bad positioning leads to instant wipes", "悪い位置取りは即全滅につながります" },
 	{ "missing a block results in a one shot", "ブロックを逃すのは即死攻撃につながります" },
 	{ "we finally succeeded in clearing vRG", "ついにvRGをクリアすることに成功しました" },
@@ -94,7 +94,7 @@ local CASES = {
 	{ "sorry I died there, my game froze for like 3 seconds. should be fine now.", "ごめんなさい、そこで死にました、私のゲームは3秒間フリーズしました。今大丈夫なはずです。" },
 	{ "I am still learning the mechanics for this trial, so please tell me if I do something wrong.", "まだこの試練のためにギミックを学んでいます、だから、私が何か間違ったことをするかどうか教えてください。" },
 	{ "after this run, I have to head out for dinner. thanks for having me everyone!", "この周回の後に、夕ごはんのために出かけなければなりません。誘ってくれてありがとう、みんな！" },
-	{ "if you want to improve your dps, try keeping your dots up as close to 100% as possible.", "もしDPSを上達したかったら、あなたの継続ダメージをできるだけ100%に近く維持することを試してください。" },
+	{ "if you want to improve your dps, try keeping your dots up as close to 100% as possible.", "もしDPSを上達したかったら、継続ダメージをできるだけ100%に近く維持してみてください。" },
 	{ "make sure to interrupt the healer add first, otherwise it will heal the boss back to full.", "必ず先に回復雑魚を妨害してください、そうでなければ、それはボスを満タンに回復します。" },
 	{ "my internet has been acting up all day, so I might dc mid fight. sorry in advance.", "私のインターネットは一日中調子が悪くなっています、だから、戦闘中に切断するかもしれません。先に謝っておきます。" },
 	{ "we wiped at 3%, that was so close! let us take a 5 min break and go again.", "3%で全滅しました、すごく惜しかったですね！5分の休憩を取りましょう、また行ってください。" },

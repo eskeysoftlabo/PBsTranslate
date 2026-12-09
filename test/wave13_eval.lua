@@ -30,7 +30,7 @@ local CASES = {
 	{ "I am glad to hear that your ping is fixed", "あなたのPingが直されていると聞いて嬉しいです" },
 	{ "I am sorry to hear about your disconnect", "あなたの切断について聞いて残念です" },
 	{ "We are excited to try the new trial next week", "私たちは来週新しい試練を試すのを楽しみにしています" },
-	{ "I am a bit jealous of your RNG right now", "今すぐあなたの運が少しうらやましいです" },
+	{ "I am a bit jealous of your RNG right now", "今あなたの運が少しうらやましいです" },
 	{ "I am not fond of farming overland bosses alone", "フィールドボスを一人で周回することが好きではありません" },
 	{ "He is responsible for calling out the portals", "彼はポータルをコールすることに責任があります" },
 
@@ -60,9 +60,9 @@ local CASES = {
 	-- Cycle 119: Dailies, zone events & guilds
 	{ "Can someone share the daily world boss quest in High Isle?", "誰か、ハイアイルでデイリーワールドボスクエストを共有してもらえますか？" },
 	{ "There is a dragon up at the northern shrine, need more people!", "ドラゴンは北の祠で湧いています、もっと人々が必要です！" },
-	{ "Harrowstorm up near Morthal, teleport to me if you need it", "モーサルでハロウストームが湧いています、もしあなたにそれが必要だったら、私にテレポートしてください" },
+	{ "Harrowstorm up near Morthal, teleport to me if you need it", "モーサルでハロウストームが湧いています、もしあなたにそれが必要だったら、私のところにテレポートしてください" },
 	{ "I am still hunting skyshards and lorebooks to max out Mages Guild", "まだ魔術師ギルドを最大まで上げるためにスカイシャードと伝承本を狩っています" },
-	{ "Do you need Thieves Guild and Dark Brotherhood for the achievement?", "実績のために盗賊ギルドと闇の一党が必要ですか？" },
+	{ "Do you need Thieves Guild and Dark Brotherhood for the achievement?", "実績には盗賊ギルドと闇の一党が必要ですか？" },
 	{ "Let's clear this public dungeon for the group event skill point", "グループイベントスキルポイントのためにこのパブリックダンジョンをクリアしましょう" },
 	{ "I finally finished the zone story quest in Necrom", "ついにネクロムでゾーンストーリークエストを終わらせました" },
 	{ "Can anyone help with this delve boss? It keeps healing back to full", "誰か、この洞窟ボスを手伝ってもらえますか？それは満タンに回復し続けます" },
@@ -81,7 +81,7 @@ local CASES = {
 
 	-- Cycle 121: Conditionals & concessions
 	{ "What if we swap two dps to arc for more cleave?", "もし私たちがアルカニストにもっと範囲巻き込み攻撃のためにDPS2人を切り替えたらどうですか？" },
-	{ "We are finishing this trial tonight, even if it means staying up late", "今夜この試練を終わらせています、たとえ夜更かしすることになるとしても" },
+	{ "We are finishing this trial tonight, even if it means staying up late", "今夜この試練を終わらせます、たとえ夜更かしすることになるとしても" },
 	{ "No matter how hard we try, the boss still bugs out on phase 2", "どれほど一生懸命私たちが試しても、ボスはまだフェーズ2でバグります" },
 	{ "No matter what class you play, you are welcome in this guild", "どんなクラスをあなたが遊んでも、このギルドで歓迎です" },
 	{ "No matter who is tanking, remember to stack behind the boss", "誰がタンクをしていても、忘れずにボスの後ろで固まってください" },

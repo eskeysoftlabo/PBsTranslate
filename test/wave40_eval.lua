@@ -52,7 +52,7 @@ local CYRO_CASES = {
 	{ "emp flip incoming at emp keep, all yellow port to bleakers", "皇帝砦に皇帝交代インカミング、すべてのドミニオンは侵入者の基地にポートします" },
 	{ "outer wall at 30 percent, set up more ballistas on the hill", "30パーセントに外壁、丘でもっとバリスタを準備してください" },
 	{ "watch out for bombers on the flag, spread out!", "旗でボマーに気をつけてください、散開して！" },
-	{ "gg blues, that keep defense was insane", "いい戦いでした、カバナント勢、その砦防衛は正気じゃなかったです" },
+	{ "gg blues, that keep defense was insane", "いい戦いでした、カバナント勢、その砦防衛はやばかったです" },
 }
 
 T.SetCyrodiilPriority(true)

@@ -38,7 +38,7 @@ local CASES = {
 	{ "everyone who cleared hm got the title", "ハードモードをクリアした全員は称号を手に入れました" },
 	{ "the gear sold on that trader is overpriced", "そのトレーダーで売られている装備は割高です" },
 	{ "he is the one who taught me this trial", "彼は私にこの試練を教えた人です" },
-	{ "PlayerName123 is tanking the main boss while ZqxvHealer heals", "ZqxvHealerが回復する間に、PlayerName123はメインのボスをタンクをしています" },
+	{ "PlayerName123 is tanking the main boss while ZqxvHealer heals", "ZqxvHealerが回復する間に、PlayerName123はメインのボスのタンクをしています" },
 
 	-- Cycle 12: Comparisons, quantifiers & "one" pronoun
 	{ "this build is much better than my old one", "このビルドは私の古いものよりずっといいです" },
@@ -66,7 +66,7 @@ local CASES = {
 	{ "heal the ice tomb right now!", "今すぐ氷の墓を回復してください！" },
 	{ "remember to block cast during execute phase", "忘れずに低体力時のとどめフェーズの間ブロック詠唱してください" },
 	{ "do not bar swap while channeling that beam", "その光線をチャネリングしている間に、バースワップしないでください" },
-	{ "we are going for trifecta tonight, no death and speed run", "今夜トリフェクタを狙っています、ノーデスとスピードラン" },
+	{ "we are going for trifecta tonight, no death and speed run", "今夜トリフェクタを狙います、ノーデスとスピードラン" },
 	{ "watch your curse timer and take it to the edge", "あなたの呪いタイマーを見てください、端にそれを取ってください" },
 	{ "use major slayer on the burn phase", "集中攻撃フェーズで強勇殺を使ってください" },
 	{ "horn is up in 5 seconds, hold ults", "角笛は5秒後に発動しています、アルティメットを温存してください" },
@@ -80,7 +80,7 @@ local CASES = {
 	{ "watch out for the marauder in arc 2!", "アーク2で略奪者に気をつけてください！" },
 	{ "I am farming archival fortunes for the style pages", "スタイルページのためにアーカイブの富を周回しています" },
 	{ "where do I dig up this mythic lead?", "どこでこの神話アイテムの手がかりを掘り出しますか？" },
-	{ "how many seals of endeavor do I need for a radiant apex mount?", "ラディアントアペックスマウントのためにいくつの努力の証が必要ですか？" },
+	{ "how many seals of endeavor do I need for a radiant apex mount?", "ラディアントアペックスマウントにはいくつの努力の証が必要ですか？" },
 	{ "what chest motif are you wearing?", "どんな胴スタイルを装備していますか？" },
 	{ "how do I hide my helmet in the outfit station?", "外見変更台でどうやって兜を隠しますか？" },
 	{ "I hit the furnishing limit in my house", "家で家具上限に達します" },
@@ -90,7 +90,7 @@ local CASES = {
 	{ "sign ups for Friday raid are open in discord", "金曜日レイド用の参加登録はDiscordで空いています" },
 	{ "we need a sub for our main tank tonight", "今夜メインタンクのために代理が必要です" },
 	{ "can someone fill for our core group at 8pm EST?", "誰か、8pmESTで私たちの固定グループの代理を務めてもらえますか？" },
-	{ "everyone hop in voice chat before we pull", "私たちが引く前に、みんな、ボイスチャットに入ってください" },
+	{ "everyone hop in voice chat before we pull", "みんな、私たちが引く前に、ボイスチャットに入ってください" },
 	{ "can you turn on push to talk? there is an echo", "プッシュトゥトークをつけてもらえますか？エコーがあります" },
 	{ "check the pinned message for the gear requirements", "装備必要条件のためにピン留めメッセージを確認してください" },
 	{ "the server goes down for maintenance in 15 minutes", "サーバーは15分後にメンテナンスのためダウンします" },
@@ -139,7 +139,7 @@ local CASES = {
 	{ "fr this dungeon takes forever", "マジで、このダンジョンはとても長い時間がかかります" },
 	{ "we can cheese this boss by stacking in the corner", "角に固まることでこのボスをハメ技で倒せます" },
 	{ "this boss is a total bullet sponge", "このボスは完全な無駄に硬い敵です" },
-	{ "let him cook, his build is actually insane", "彼のやり方に任せてみよう、彼のビルドは実は正気じゃないです" },
+	{ "let him cook, his build is actually insane", "彼のやり方に任せてみよう、彼のビルドは実はやばいです" },
 
 	-- Cycle 21: Trade negotiation, auctions & crown exchange
 	{ "buying crown crates 1500:1", "クラウン箱をレート1500:1で買っています" },

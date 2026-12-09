@@ -33,7 +33,7 @@ local CASES = {
 	{ "He got locked out of the boss room when the door closed", "扉が閉まったとき、彼はボス部屋から締め出されました" },
 
 	-- Cycle 338: Niche ESO Roles & Trial Setups
-	{ "We need an EC cro and a Zenkosh DK for vRG HM", "vRGハードモードのためにECネクロとゼンコシュドラゴンナイトが必要です" },
+	{ "We need an EC cro and a Zenkosh DK for vRG HM", "vRGハードモードにはECネクロとゼンコシュドラゴンナイトが必要です" },
 	{ "Remember to switch from your trash setup to your boss setup", "忘れずに雑魚用構成からボス用構成に切り替えてください" },
 	{ "My magarc and stamplar are both trial ready", "私のマジカアルカニストとスタミナテンプラーは二人とも試練に出せる状態です" },
 

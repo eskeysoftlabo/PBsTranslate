@@ -68,13 +68,13 @@ local CASES = {
 	{ "we cleared two dungeons back to back", "ダンジョン×2を連続でクリアしました" },
 	{ "you can farm about 100k gold per hour here", "ここで約100kゴールドを1時間あたり周回できます" },
 	{ "that skill ticks once per second", "そのスキルは1秒に1回発動します" },
-	{ "out of 10 runs, I only got one inferno staff", "周回×10のうち、私は業火の杖×1だけを手に入れました" },
+	{ "out of 10 runs, I only got one inferno staff", "10周のうち、私は業火の杖×1だけを手に入れました" },
 	{ "it took me close to 3 hours to get this lead", "この手がかりを手に入れるのに3時間近くかかりました" },
 
 	-- Cycle 71
 	{ "would you mind crafting a set of Julianos for me?", "私用のジュリアノスのセットをクラフトしてもらえますか？" },
 	{ "would you mind waiting two minutes?", "2分間待ってもらえますか？" },
-	{ "sorry to bother you, can you teleport to me?", "お邪魔してすみません、私にテレポートしてもらえますか？" },
+	{ "sorry to bother you, can you teleport to me?", "お邪魔してすみません、私のところにテレポートしてもらえますか？" },
 	{ "no need to rush, take all the time you need", "急がなくてもいいです、必要なだけ時間をかけてください" },
 	{ "I am afraid I cannot make it to raid tonight", "申し訳ありませんが、今夜レイドに参加できません" },
 	{ "sounds like a plan, see you at 9", "いいですね、そうしましょう、9時にまた会いましょう" },

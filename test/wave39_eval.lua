@@ -23,11 +23,11 @@ end
 local CASES = {
 	-- Cycle 376: Contrast & preference
 	{ "I would rather tank than heal on this boss", "このボスで回復よりむしろタンクをします" },
-	{ "This build is way tankier compared to the old meta", "このビルドは古い流行と比べてはるかにもっと硬いです" },
+	{ "This build is way tankier compared to the old meta", "このビルドは古いメタと比べてずっと硬いです" },
 	{ "We need more single target damage as opposed to AoE here", "ここで範囲攻撃ではなくもっと単体ダメージが必要です" },
 
 	-- Cycle 377: Conversational discourse markers
-	{ "Speaking of which, did anyone get the new lead yet?", "そういえば、誰かまだ新しい手がかりを手に入れましたか？" },
+	{ "Speaking of which, did anyone get the new lead yet?", "そういえば、誰かもう新しい手がかりを手に入れましたか？" },
 	{ "That reminds me, I need to feed my horse before logging off", "それで思い出しましたが、ログアウトする前に馬に餌をやる必要があります" },
 	{ "For the record, I warned everyone about the nerf last month", "念のため言っておくと、先月弱体化についてみんなに警告しました" },
 	{ "To be fair, the new trial is actually super fun once you learn it", "公平に言うと、あなたがそれを学ぶとき、新しい試練は実はすごい楽しみです" },

@@ -38,7 +38,7 @@ local CASES = {
 	-- Cycle 1: Dungeon / Trial tactical calls
 	{ "normal", "tank, taunt the big add", "タンク、大きい雑魚を挑発してください" },
 	{ "normal", "healer on left side, tank on right", "左側にヒーラー、右にタンク" },
-	{ "normal", "go downstairs when the portal opens", "ポータルが開くとき、階下へ行ってください" },
+	{ "normal", "go downstairs when the portal opens", "ポータルが開いたら、階下へ行ってください" },
 	{ "normal", "get behind the pillar!", "柱の後ろに隠れてください！" },
 
 	-- Cycle 2: Guild chat, emotions & reactions
@@ -75,7 +75,7 @@ local CASES = {
 	{ "cyro", "oil the front door!", "正門に燃え盛る油を落としてください！" },
 	{ "cyro", "flag is ticking, stay on point", "旗は占領進行中です、ポイントにいてください" },
 	{ "cyro", "scroll run heading to faregyl", "星霜の書運搬がフェアユール砦に向かっています" },
-	{ "cyro", "put down meatbags on the choke", "狭い通路で肉袋を置いてください" },
+	{ "cyro", "put down meatbags on the choke", "狭い通路に肉袋を置いてください" },
 	{ "cyro", "camp up south of bleakers", "侵入者の基地の南に前線キャンプが建っています" },
 	{ "cyro", "who has crown?", "誰がグループリーダーですか？" },
 	{ "cyro", "stack on crown and push through", "グループリーダーに集合、押し切ってください" },
@@ -90,8 +90,8 @@ local CASES = {
 	{ "normal", "we were supposed to stack on the left", "左に固まるはずでした" },
 	{ "normal", "you are supposed to interrupt that cast", "その詠唱を妨害することになっています" },
 	{ "normal", "I am not supposed to be here", "ここにいるはずではありません" },
-	{ "normal", "I used to play healer a lot", "以前はヒーラーをたくさん遊びました" },
-	{ "normal", "this dungeon used to be much harder", "以前はこのダンジョンはずっともっと難しかったです" },
+	{ "normal", "I used to play healer a lot", "以前はヒーラーをたくさんプレイしていました" },
+	{ "normal", "this dungeon used to be much harder", "以前はこのダンジョンはずっと難しかったです" },
 	{ "normal", "she had never done a vet trial before", "以前彼女はベテラン試練をしたことがありません" },
 
 	-- Cycle 6: Complex Grammar 2
@@ -140,7 +140,7 @@ local CASES = {
 	{ "normal", "cya tmrw night", "またね、明日の夜" },
 
 	-- Cycle 9: ESO builds, gear, systems & beginner Q&A
-	{ "normal", "what cp do I need for vet trials?", "ベテラン試練のためにどんなCPが必要ですか？" },
+	{ "normal", "what cp do I need for vet trials?", "ベテラン試練にはどんなCPが必要ですか？" },
 	{ "normal", "how do you link an item in chat?", "どうやってチャットのアイテムをリンクしますか？" },
 	{ "normal", "can I solo normal dungeons?", "ノーマルダンジョンをソロでやってもいいですか？" },
 	{ "normal", "do I need eso plus to play this dlc?", "このDLCを遊ぶためにESO Plusが必要ですか？" },
@@ -155,7 +155,7 @@ local CASES = {
 	-- Cycle 10: Hard typos, elongations, item links & multi-clause stress
 	{ "normal", "WAITTTTTT dont pull yetttttt", "待って、まだ引かないでください" },
 	{ "normal", "plsssss rez the healerrrr", "ヒーラーを蘇生してください" },
-	{ "normal", "we neeed 1 more dpd for vet dugeon", "ベテランダンジョンのためにあと1人のDPSが必要です" },
+	{ "normal", "we neeed 1 more dpd for vet dugeon", "ベテランダンジョンにはあと1人のDPSが必要です" },
 	{ "normal", "can someoen shrae the dalies?", "誰か、デイリーを共有してもらえますか？" },
 	{ "normal", "wts 10 |H1:item:54173:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h 25k ea PMO",
 	  "10個の|H1:item:54173:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|hを1個25kで売ります、希望価格をささやいてください" },

@@ -26,7 +26,7 @@ local CASES = {
 	-- Cycle 306: Copula / subject drop in console chat
 	{ "u ready for the next pull?", "次のプルのために準備ができていますか？" },
 	{ "he dead, need rez on crown", "彼は死んでいます、グループリーダーで蘇生が必要です" },
-	{ "red pushing chal fd right now", "パクトは今すぐチャルマン砦の正門を攻めています" },
+	{ "red pushing chal fd right now", "今パクトはチャルマン砦の正門を攻めています" },
 	{ "blue capping arri farm, watch out", "カバナント勢がアリウス砦農場を占領しています、気をつけて" },
 	{ "boss almost dead, burn it down!", "ボスはほとんど死んでいます、それを一気に倒してください！" },
 

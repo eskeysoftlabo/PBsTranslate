@@ -56,7 +56,7 @@ local CASES = {
 	{ "By the time we finished the trial, it was past midnight", "私たちが試練を終わらせた頃には、それは真夜中過ぎでした" },
 	{ "As far as I know, the patch drops on Monday morning", "私の知る限り、パッチは月曜日の朝に配信されます" },
 	{ "I am in the middle of a dungeon, give me five minutes", "ダンジョンの最中です、5分ください" },
-	{ "At the end of the day, it is all about having fun", "結局のところ、楽しみを持っていることがすべてです" },
+	{ "At the end of the day, it is all about having fun", "結局のところ、楽しむことがすべてです" },
 	{ "From now on, let us stack behind the boss after every jump", "これからは、すべてのジャンプ後で、ボスの後ろで固まりましょう" },
 	{ "Sooner or later that rare lead will finally drop", "遅かれ早かれ、そのレアな手がかりはついにドロップします" },
 	{ "By the time I logged in, the guild event was already over.", "私がログインした頃には、ギルドイベントはもう終わっていました。" },

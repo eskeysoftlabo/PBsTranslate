@@ -50,7 +50,7 @@ local CASES = {
 
 	-- Cycle 189: ESO Dungeons & Trials
 	{ "LFG vCA HM, going for the trifecta title", "グループ募集中、vCA、ハードモード、トリフェクタ称号を狙っています" },
-	{ "Anyone need gear from Shipwright's Regret or Graven Deep?", "誰かが船大工の後悔かグレイヴン・ディープから装備が必要ですか？" },
+	{ "Anyone need gear from Shipwright's Regret or Graven Deep?", "誰か、船大工の後悔かグレイヴン・ディープから装備が必要ですか？" },
 	{ "We should kill all three secret bosses in Coral Aerie", "コーラル・エアリーですべての隠しボス3人を倒すべきです" },
 	{ "Earthen Root Enclave and Bal Sunnar are today's pledges", "アーセンルート居留地とバル・サナーは今日の誓約です" },
 	{ "Fang Lair HM and Scalecaller Peak HM are rough for pugs", "牙の巣ハードモードとスケイルコーラー・ピークハードモードは野良のために荒いです" },
@@ -65,7 +65,7 @@ local CASES = {
 
 	-- Cycle 191: PvP & IC tactical shorthand
 	{ "Inc AD zerg at Chalman fd, get oils and meatbags up", "来るぞ、チャルマン砦の正門にドミニオンの大集団、燃え盛る油と肉袋を設置してください" },
-	{ "Bridge fight is huge right now, drop a rez camp", "今すぐ橋の戦いは巨大です、蘇生キャンプを設置してください" },
+	{ "Bridge fight is huge right now, drop a rez camp", "今橋の戦いは巨大です、蘇生キャンプを設置してください" },
 	{ "They are sieging the milegate with coldfire trebs", "彼らはコールドファイアトレビュシェットでマイルゲートを攻城しています" },
 	{ "Flip the lumbermill and farm to cut off their transitus", "彼らのトランシタスの祠を遮断するために製材所と農場を奪ってください" },
 	{ "Ball group is farming the outpost, do not feed them", "ボールグループは前哨基地を周回しています、彼らにキルを稼がせないでください" },
@@ -82,9 +82,9 @@ local CASES = {
 	{ "Sorry my ping spiked to 999, I am back now.", "ごめんなさい、私のPingは999に急上昇しました、今戻っています。" },
 	{ "How much gold do you charge for a full set of training gear?", "訓練装備のフルセットのためにどれくらいのゴールドを請求しますか？" },
 	{ "We are missing one healer for vSS HM, whisper me your role if interested.", "vSSハードモードのためにヒーラー1人が不足しています、私にあなたのロールをささやいてください、興味があれば。" },
-	{ "Anyone want to trade motifs? I have tons of duplicates in my bank.", "誰かがスタイルを交換したいですか？銀行でたくさんの重複を持っています。" },
+	{ "Anyone want to trade motifs? I have tons of duplicates in my bank.", "誰か、スタイルを交換したいですか？銀行でたくさんの重複を持っています。" },
 	{ "Does stamina arcanist still outperform magicka templar in trials?", "スタミナアルカニストはまだ試練でマジカテンプラーを上回りますか？" },
-	{ "That boss mechanic caught me off guard, my bad guys.", "そのボスギミックは私の不意を突きました、私のミスです、みんな。" },
+	{ "That boss mechanic caught me off guard, my bad guys.", "そのボスギミックは私の不意を突きました、ごめん、みんな。" },
 	{ "What broke in this update?", "何がこのアップデートで壊れましたか？" },
 }
 

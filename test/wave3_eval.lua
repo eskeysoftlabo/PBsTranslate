@@ -27,7 +27,7 @@ local CASES = {
 	{ "she is used to healing hard mode raids", "彼女はハードモードレイドを回復することに慣れています" },
 	{ "we ended up wiping at 2 percent!", "2パーセントで全滅することになりました！" },
 	{ "I feel like doing some battlegrounds tonight", "今夜バトルグラウンドをしたいです" },
-	{ "I do not feel like farming mats right now", "今すぐ素材を周回したくないです" },
+	{ "I do not feel like farming mats right now", "今素材を周回したくないです" },
 	{ "how about doing a quick random normal?", "素早いランダムノーマルダンジョンをするのはどうですか？" },
 	{ "what about running vCR+0 after this?", "これの後にvCR+0を周回するのはどうですか？" },
 	{ "I am tired of farming this dungeon every day", "毎日このダンジョンを周回することに飽きています" },
@@ -56,7 +56,7 @@ local CASES = {
 	{ "slot elemental drain if your magicka sustain is low", "もしあなたのマジカリソース維持が低かったら、属性ドレインをセットしてください" },
 
 	-- Cycle 26: ESO zones, world events & overland
-	{ "anyone doing Alik'r dolmen train right now? type x for invite", "誰かが今すぐアリクル砂漠ドルメン周回をしていますか？招待希望は x と入力" },
+	{ "anyone doing Alik'r dolmen train right now? type x for invite", "今誰かがアリクル砂漠ドルメン周回をしていますか？招待希望は x と入力" },
 	{ "mirrormoor incursion up in West Weald, link port!", "ウェストウィールドでミラームーアの侵略が湧いています、テレポートをリンクしてください！" },
 	{ "dragon up in Northern Elsweyr!", "北エルスウェアでドラゴンが湧いています！" },
 	{ "looking for guildies to do Imperial City district bosses", "インペリアルシティ地区ボスをするためにギルドメンバーを探しています" },
@@ -74,16 +74,16 @@ local CASES = {
 	{ "would you mind if I brought my alt?", "サブキャラを持ってきてもいいですか？" },
 	{ "if you ask me, arcanist is way too strong right now", "私に言わせれば、アルカニストははるかに今すぐ強すぎます" },
 	{ "if possible, could you share the quest with me?", "可能なら、私とクエストを共有してもらえますか？" },
-	{ "if anything goes wrong, just reset the fight", "もし何かがうまくいかなくなったら、ちょっと戦いをリセットしてください" },
+	{ "if anything goes wrong, just reset the fight", "もし何かがうまくいかなくなったら、とりあえず戦いをリセットしてください" },
 	{ "if necessary, I can swap to tank on the last boss", "必要なら、タンクに最終ボスで切り替えられます" },
 
 	-- Cycle 28: Spoken English reductions
 	{ "imma grab some food real quick", "すぐ料理を取ってくるつもりです" },
 	{ "ima relog, my ui is bugged", "再ログインするつもりです、私のuiはバグっています" },
-	{ "ya'll need a healer for vet pledges?", "みんなはベテランの誓いのためにヒーラーが必要ですか？" },
+	{ "ya'll need a healer for vet pledges?", "みんなはベテランの誓いにはヒーラーが必要ですか？" },
 	{ "prolly gonna hit bed after this dungeon", "たぶん、このダンジョンの後で寝るつもりです" },
 	{ "fyi the golden vendor has monster helms today", "参考までに、今日黄金の商人はモンスターヘルムを持っています" },
-	{ "whatcha farming right now?", "今すぐ何を周回していますか？" },
+	{ "whatcha farming right now?", "今何を周回していますか？" },
 	{ "musta missed the mechanic sry", "ギミックを逃したに違いありません、ごめんなさい" },
 	{ "tryna get the oakensoul lead from murkmire", "マークマイアからオーケンソウル手がかりを手に入れようとしています" },
 	{ "finna hit 100k dps on the dummy today", "今日火力測定ダミーで100kDPSを出すつもりです" },

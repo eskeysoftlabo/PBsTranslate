@@ -38,11 +38,11 @@ local CASES = {
 	-- Cycle 248: Solo & 4-man Arenas
 	{ "I finally got Flawless Conqueror in Veteran Maelstrom Arena!", "ついにベテランメイルストローム・アリーナで完璧な征服者を手に入れました！" },
 	{ "The poison stage in vMA always kills me on the final round", "vMAの毒ステージはいつも最終ラウンドで私を倒します" },
-	{ "Anyone want to farm Vateshran Hollows or Blackrose Prison for weapons?", "誰かが武器のためにヴァテシュラン洞窟かブラックローズ監獄を周回したいですか？" },
+	{ "Anyone want to farm Vateshran Hollows or Blackrose Prison for weapons?", "誰か、武器のためにヴァテシュラン洞窟かブラックローズ監獄を周回したいですか？" },
 	{ "I still need the perfected inferno staff from Dragonstar Arena", "まだドラゴンスター・アリーナからパーフェクト業火の杖が必要です" },
 
 	-- Cycle 249: Inventory, Banking & Guild Hall Amenities
-	{ "My inventory space is full, let me clear out my storage coffers", "私のインベントリ容量はいっぱいです、私に私の保管箱を片付けさせてください" },
+	{ "My inventory space is full, let me clear out my storage coffers", "私のインベントリ容量はいっぱいです、私の保管箱を片付けさせてください" },
 	{ "Check the message of the day for this week's guild events", "今週のギルドイベントのために本日のメッセージを確認してください" },
 	{ "Our guild hall has every attunable crafting station and an aetherial well", "私たちのギルドホールはすべての調和可能なクラフト台とエーテルの泉を持っています" },
 	{ "Visit the pack merchant to upgrade your bag space on new characters", "新しいキャラクターにバッグ容量を強化しにバッグ商人を訪れてください" },

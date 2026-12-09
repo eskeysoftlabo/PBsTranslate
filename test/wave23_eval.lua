@@ -35,7 +35,7 @@ local CASES = {
 
 	-- Cycle 218: ESO Crafting, Alchemy, Enchanting & Surveys
 	{ "Put skill points into keen eye and hirelings on your crafter", "鋭い目と助っ人の中にクラフターにスキルポイントを置いてください" },
-	{ "Dragon's blood and crimson nirnroot are super expensive right now", "今すぐドラゴンの血とクリムゾン・ニルンルートはとても高いです" },
+	{ "Dragon's blood and crimson nirnroot are super expensive right now", "今ドラゴンの血とクリムゾン・ニルンルートはとても高いです" },
 
 	-- Cycle 219: Zone, World Events & Overland
 	{ "Let us clear the abyssal geysers in Summerset for the daily", "サマーセットでデイリーのためにアビサル・ゲイザーをクリアしましょう" },
@@ -51,7 +51,7 @@ local CASES = {
 	{ "Provided that we keep buffs up, this boss melts fast", "私たちがバフを維持するという条件で、このボスは速く溶けます" },
 
 	-- Cycles 221-222: Guild Recruitment & Roster Scheduling
-	{ "Our core team needs a fill spot for vDSR prog tonight", "今夜私たちのコアチームはvDSR攻略練習のために補充枠が必要です" },
+	{ "Our core team needs a fill spot for vDSR prog tonight", "今夜私たちのコアチームはvDSR攻略練習には補充枠が必要です" },
 	{ "Sorry I am running late, I will show up in ten minutes", "ごめんなさい、遅れています、10分後に来ます" },
 	{ "Please sign up on the Discord roster before Friday", "Discordで金曜日の前にメンバー表を登録してください" },
 	{ "We had to reschedule raid night because of two no shows", "無断欠席×2のせいでレイドの日を日程変更しなければなりませんでした" },

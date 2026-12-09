@@ -51,7 +51,7 @@ local CASES = {
 
 	-- Cycles 261-262: Modern gamer reactions & banter
 	{ "Big W everyone, that healer carried hard on the last boss!", "大成功、みんな、そのヒーラーは最終ボスで一生懸命キャリーしました！" },
-	{ "Say less, I am swapping to my tank right now", "分かった、今すぐタンクに切り替えています" },
+	{ "Say less, I am swapping to my tank right now", "分かった、今タンクに切り替えています" },
 	{ "That tank is absolutely cracked, zero deaths all night", "そのタンクは圧倒的に上手いです、デスなし一晩中" },
 }
 

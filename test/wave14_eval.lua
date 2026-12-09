@@ -29,7 +29,7 @@ local CASES = {
 	{ "I will make up for missing raid tonight", "今夜レイドを逃すことを埋め合わせます" },
 	{ "We ran into a weird bug right before the final boss", "最終ボスの直前に変なバグに出くわしました" },
 	{ "It turned out that the tank forgot to swap his gear", "タンクは彼の装備を切り替えるのを忘れたことが分かりました" },
-	{ "She turned down the offer because the price was too low", "値段が低すぎましたから、彼女は提供を断りました" },
+	{ "She turned down the offer because the price was too low", "値段が低すぎたので、彼女はオファーを断りました" },
 	{ "I am starting to burn out on farming transmute crystals", "変性クリスタルを周回することで燃え尽き始めています" },
 	{ "I almost passed out from playing until 4 am", "ほとんど午前4時を遊ぶことから寝落ちしました" },
 	{ "Do not freak out if you get targeted by the meteor", "もしメテオに狙われていたら、パニックにならないでください" },
@@ -47,13 +47,13 @@ local CASES = {
 	{ "It's maintenance day tomorrow, isn't it?", "明日それはメンテナンスの日です、ですよね？" },
 
 	-- Cycle 128: ESO Scribing, new trials & crafting mats
-	{ "Have you unlocked Scribing in West Weald yet?", "まだウェストウィールドで書記を解除しましたか？" },
+	{ "Have you unlocked Scribing in West Weald yet?", "もうウェストウィールドで書記を解除しましたか？" },
 	{ "Where do I farm Luminous Ink and grimoires?", "どこでルミナスインクとグリモアを周回しますか？" },
 	{ "Meet me at the Skingrad wayshrine for Mirrormoor incursions", "ミラームーアの侵略のためにスキングラードウェイシュラインで会いましょう" },
 	{ "LFM vLC fresh run, need 1 tank and 2 dps, link clear", "メンバー募集中、vLC新規周回、タンク×1とDPS×2が必要です、クリア実績をリンクしてください" },
 	{ "WTB 50 columbine and 100 corn flower, COD ok", "50個のコロンバインと100個のヤグルマギクを買いたいです、代金引換は大丈夫です" },
-	{ "How much does aetherial dust go for on PC NA right now?", "今すぐエーテルの塵はPC北米サーバーでいくら取引されますか？" },
-	{ "I need 2 kuta and 4 mundane runes for my master writ", "上級依頼のためにクタ×2とありふれたルーン×4が必要です" },
+	{ "How much does aetherial dust go for on PC NA right now?", "今エーテルの塵はPC北米サーバーでいくら取引されますか？" },
+	{ "I need 2 kuta and 4 mundane runes for my master writ", "上級依頼にはクタ×2とありふれたルーン×4が必要です" },
 	{ "Is zircon plating cheaper than chromium plating this week?", "今週ジルコンめっきはクロムめっきより安いですか？" },
 	{ "Can someone link the Lucent Citadel loot table?", "誰か、ルーセント城塞ドロップ一覧をリンクしてもらえますか？" },
 	{ "I finally got all my focus scripts and signature scripts!", "ついにすべてのフォーカススクリプトとシグネチャースクリプトを手に入れました！" },
@@ -64,7 +64,7 @@ local CASES = {
 	{ "It usually costs between 100k and 150k on guild traders", "それは普段100kと150kの間でギルドトレーダーでかかります" },
 	{ "You can get anywhere from 5 to 10 transmute crystals per run", "周回ごとに5〜10の変性クリスタルを手に入れられます" },
 	{ "Up to 12 players can join a trial group", "プレイヤー12人まで試練グループに参加できます" },
-	{ "You need at least 80k dps for veteran hard mode trials", "ベテランハードモード試練のために少なくとも80kDPSが必要です" },
+	{ "You need at least 80k dps for veteran hard mode trials", "ベテランハードモード試練には少なくとも80kDPSが必要です" },
 	{ "We raid from 8 pm to 10 pm EST every Friday", "毎週金曜日午後8時から午後10時(EST)にレイドします" },
 
 	-- Cycle 130: Discourse fillers & hedges
@@ -76,7 +76,7 @@ local CASES = {
 	{ "If I recall correctly, the portal spawns at 70% and 40%", "私の記憶が正しければ、ポータルは70%と40%で湧きます" },
 	{ "Correct me if I'm wrong, but you can't taunt that add", "間違っていたら訂正してください、あなたはその雑魚を挑発できません" },
 	{ "For real, that was the cleanest clear we've ever had!", "マジで、それは今までで一番きれいなクリアでした！" },
-	{ "On second thought, let's just run normal instead of vet", "考え直してみると、ちょうどベテランの代わりにノーマルを周回しましょう" },
+	{ "On second thought, let's just run normal instead of vet", "考え直してみると、とりあえずベテランの代わりにノーマルを周回しましょう" },
 
 	-- Cycle 131: Modal perfects & certainty/likelihood
 	{ "You must have missed the mechanic when you blinked", "まばたきしたとき、ギミックを逃したに違いありません" },
@@ -93,7 +93,7 @@ local CASES = {
 	{ "Our weekly raffle closes tonight at 10 pm EST, tickets are 5k each!", "今夜私たちの毎週の抽選会は午後10時(EST)に閉まります、チケットは各5kです！" },
 	{ "Please message an officer or the guild master if you need bank access", "もしあなたに銀行アクセスが必要だったら、オフィサーかギルドマスターにメッセージを送ってください" },
 	{ "Sign up on our discord server if you want a spot on the roster", "もしメンバー表で枠が欲しかったら、私たちのDiscordサーバーで登録してください" },
-	{ "We need two backups for our core group progression run this Saturday", "この土曜日固定グループ攻略練習ランのために控えメンバー2人が必要です" },
+	{ "We need two backups for our core group progression run this Saturday", "この土曜日固定グループ攻略練習ランには控えメンバー2人が必要です" },
 	{ "No matter how long it takes, you are bound to get that drop eventually!", "どれほど長くかかっても、きっと結局そのドロップを手に入れるはずです！" },
 	{ "What a clean clear that was! I am really looking forward to the next raid night", "なんてきれいなクリアだったんでしょう！本当に次のレイドの日を楽しみにしています" },
 }

@@ -38,10 +38,10 @@ local CASES = {
 
 	-- Cycle 319: Informal copula-less questions & expressions
 	{ "where u at? we are waiting at the wayshrine", "あなたはどこですか？ウェイシュラインで待っています" },
-	{ "u coming to the trial tonight?", "今夜試練に来ていますか？" },
+	{ "u coming to the trial tonight?", "今夜試練に来ますか？" },
 	{ "what u doing after pledges?", "誓約の後で何をしていますか？" },
 	{ "it be like that sometimes, do not sweat it", "そういう時もありますよ、気にしないで" },
-	{ "fair play, that was a super clean gank", "ナイスプレイ、それはすごいきれいな奇襲でした" },
+	{ "fair play, that was a super clean gank", "ナイスプレイ、それはとてもきれいな奇襲でした" },
 
 	-- Cycle 320: Balance & Meta Talk
 	{ "Arcanist beam build is still overtuned in PvE trials", "アルカニストビームビルドはPvE試練でまだ強すぎる調整です" },

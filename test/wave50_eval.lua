@@ -25,7 +25,7 @@ local PVE_CASES = {
 	{ "He pulled 110k on a stamina templar!", "彼はスタミナテンプラーで110kを出しました！" },
 	{ "That was hands down the most fun raid night we have had all month", "それは文句なしで今月ずっと私たちが持っていた一番楽しいレイドの日でした" },
 	{ "I swear the drop rate on this motif page is less than one percent", "本当に誓いますが、このモチーフページのドロップ率は1パーセント未満です" },
-	{ "We are just waiting on one last healer before starting the ready check", "準備確認を始める前にちょうど最後のヒーラー1人を待っています" },
+	{ "We are just waiting on one last healer before starting the ready check", "準備確認を始める前にただ最後のヒーラー1人を待っているだけです" },
 	{ "My inventory is completely full, I need to decon some junk real quick", "私のインベントリは完全にいっぱいです、すぐがらくたを分解する必要があります" },
 	{ "Thanks for the invite, porting to the dungeon now!", "招待ありがとう、今ダンジョンにテレポートしています！" },
 	{ "Do not worry about the wipe, we are learning the mechanics together", "全滅について心配しないでください、ギミックを一緒に学んでいます" },

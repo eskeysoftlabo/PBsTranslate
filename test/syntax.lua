@@ -42,7 +42,7 @@ local cases={
  {'my game crashed and I lost my loot','私のゲームは落ちて、戦利品を失くしました'},
  {'does anyone have a spare key','誰か予備の鍵を持っていますか'},
  {'the shop closes at midnight','店は真夜中に閉まります'},
- {'nobody is online right now','誰も今すぐオンラインではありません'},
+ {'nobody is online right now','誰も今オンラインではありません'},
  {'how do I get to the city from here','ここからどうやって街に着きますか'},
  {'don\'t forget to repair your armor','あなたの防具を修理するのを忘れないでください'},
  {'he told me that the boss is easy','彼は私にボスが簡単だと言いました'},
@@ -68,7 +68,6 @@ T.SetCyrodiilPriority(false)
 
 -- the old engine answers when the reader cannot
 local declined={
- 'you don\'t need to be an expert to join us',
  'any tanks online?',
  'inc 2 on keep',
  'I have a flurble',

@@ -26,7 +26,7 @@ local CYRO_CASES = {
 	{ "huge d tick at roe, 15k ap!", "ローベック砦に巨大な防衛ティック、15k同盟ポイント！" },
 	{ "nice o tick at fare, gg ad", "フェアユール砦にいい攻撃ティック、いい戦いでした、アルドメリ・ドミニオン" },
 	{ "reds flipping nik lm, anyone close?", "パクト勢がニケリ基地製材所を奪っています、誰か近くにいますか？" },
-	{ "blues pushing glade bd w/ 3 rams", "カバナント勢は破城槌×3とグレイドミスト砦の裏門を攻めています" },
+	{ "blues pushing glade bd w/ 3 rams", "カバナント勢は破城槌×3でグレイドミスト砦の裏門を攻めています" },
 	{ "cant fight them w/o a healer tbh", "ヒーラーなしで彼らと戦えません、正直に言うと" },
 	{ "chal clear, moving 2 brin next", "チャルマン砦は安全です、ブリンドル砦に次に動いています" },
 	{ "stop chasing kills and get on the flag!", "キルを追いかけないでください、旗に乗ってください！" },

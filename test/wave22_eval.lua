@@ -58,7 +58,7 @@ local CASES = {
 
 	-- Cycles 211-212: Troubleshooting, Voice Chat & Etiquette
 	{ "Sorry I hit an infinite load screen, restarting my game", "ごめんなさい、無限ロード画面に遭遇します、私のゲームを再起動しています" },
-	{ "I am rubberbanding and desyncing hard in Cyrodiil right now", "ラグによる引き戻しで、今すぐシロディールで一生懸命同期ズレしています" },
+	{ "I am rubberbanding and desyncing hard in Cyrodiil right now", "ラグによる引き戻しで、今シロディールで一生懸命同期ズレしています" },
 	{ "Hey your mic is echoing, can you switch to push to talk?", "やあ、あなたのマイクはエコーがかかっています、プッシュトゥトークに切り替えてもらえますか？" },
 	{ "You are cutting out in Discord, I think your mic is muted", "あなたはDiscordで途切れています、私はあなたのマイクがミュートされていると思います" },
 	{ "Please do not ninja pull before the tank is ready", "タンクが準備できる前に、勝手に先釣りしないでください" },

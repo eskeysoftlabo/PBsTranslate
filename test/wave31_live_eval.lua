@@ -57,7 +57,7 @@ local CYRO_CASES = {
 	{ "Inner 49 arri", "内門49アリウス砦" },
 	{ "damn they finally got me at ray... im not even on my tank xD", "くそ、彼らはついにレイレス砦で私を倒しました。タンクキャラですらありません、(笑)" },
 	{ "Xfg", "グループを探しています" },
-	{ "If no ad pull up im logging", "もしアルドメリ・ドミニオンが来なかったら、ログアウトしています" },
+	{ "If no ad pull up im logging", "もしアルドメリ・ドミニオンが来なかったら、ログアウトします" },
 	{ "Those ep so wipeable at arri", "それらのエボンハート・パクトはアリウス砦でとても全滅させられそうです" },
 	{ "Ye its shoo n his group", "うん、それはshooと彼のグループです" },
 	{ "Chals prepped 4 red looks like", "チャルマン砦はパクトには準備済みみたいですね" },
@@ -66,7 +66,7 @@ local CYRO_CASES = {
 	{ "x pls", "グループを探しています" },
 	{ "Roes lit", "ローベック砦は攻撃されています" },
 	{ "this lag so bad", "このラグはとても悪いです" },
-	{ "im logging", "ログアウトしています" },
+	{ "im logging", "ログアウトします" },
 }
 for _, c in ipairs(CYRO_CASES) do
 	local got = T.Translate(c[1])

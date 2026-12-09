@@ -44,7 +44,7 @@ local CASES = {
 
 	-- Cycle 98
 	{ "I finally got Flawless Conqueror in Maelstrom Arena today!", "今日ついにメイルストローム・アリーナで完璧な征服者を手に入れました！" },
-	{ "anyone want to farm Dragonstar Arena for the master weapons?", "誰かがマスター武器のためにドラゴンスター・アリーナを周回したいですか？" },
+	{ "anyone want to farm Dragonstar Arena for the master weapons?", "誰か、マスター武器のためにドラゴンスター・アリーナを周回したいですか？" },
 	{ "we are trying for the Unchained title in Blackrose Prison", "ブラックローズ監獄で鎖を断ち切る者称号を狙っています" },
 	{ "grab the defense sigil on the last round if you are struggling", "もし苦戦していたら、最終ラウンドで防衛シジルを掴んでください" },
 	{ "solo arenas are the best way to practice your survivability", "ソロアリーナはあなたの生存力を練習する一番いい方法です" },
@@ -68,25 +68,25 @@ local CASES = {
 	{ "this dungeon is a piece of cake once you learn the mechs", "あなたがギミックを学ぶとき、このダンジョンは朝飯前です" },
 	{ "every now and then the group finder bugs out", "時々、グループファインダーはバグります" },
 	{ "please show up on time so we can start right at 8", "私たちがちょうど8時に始められるように、時間通りに来てください" },
-	{ "hop on discord when you get a chance", "チャンスを手に入れるとき、Discordに入ってください" },
+	{ "hop on discord when you get a chance", "時間があるときにDiscordに入ってください" },
 	{ "sorry, I had my mic muted the whole time!", "ごめんなさい、マイクをずっとミュートしてもらいました！" },
 	{ "always use a trusted middleman for crown exchanges", "いつもクラウン取引のために信頼できる仲介人を使ってください" },
 	{ "we are making great progress on the last boss tonight", "今夜最終ボスですごい進歩を遂げています" },
-	{ "do not hesitate to speak up if you need a break", "もしあなたに休憩が必要だったら、遠慮なく言うことをためらわないでください" },
+	{ "do not hesitate to speak up if you need a break", "もしあなたに休憩が必要だったら、遠慮なく言うのをためらわないでください" },
 	{ "it goes without saying that everyone needs to repair first", "先にみんなが修理する必要があるのは言うまでもありません" },
 	{ "long story short, we wiped at 1% because of a disconnect", "要するに、1%で切断のせいで全滅しました" },
 	{ "to top it all off, the boss dropped the exact dagger I needed", "おまけに、ボスは私に必要だった正確なダガーを落としました" },
 	{ "all in all, that was one of the best raids we have ever had", "全体として、それは一番いいレイドの1つでした" },
 
 	-- Cycle 101
-	{ "why not try switching to a frost staff on the back bar?", "氷の杖に裏バーで切り替えることを試しませんか？" },
+	{ "why not try switching to a frost staff on the back bar?", "氷の杖に裏バーで切り替えてみませんか？" },
 	{ "why not just skip the first boss?", "ちょうど最初のボスを飛ばしませんか？" },
 	{ "what do you say we give it one more try?", "私たちがもう1回試してみるのはどうですか？" },
 	{ "would it be possible to start 30 minutes later?", "30分後に始めるのは可能ですか？" },
 
 	-- Cycle 102
 	{ "WTB 2000 crowns at 1800:1, verified seller only", "2000個のクラウンをレート1800:1で買います、公認の売り手だけ" },
-	{ "gold mats are super cheap right now, good time to stock up", "今すぐゴールド素材はとても安いです、買いだめするためにいい時間" },
+	{ "gold mats are super cheap right now, good time to stock up", "今ゴールド素材はとても安いです、買いだめするためにいい時間" },
 
 	-- Cycle 103
 	{ "we finished the trial at the last minute before reset", "リセットの前に試練をぎりぎりで終わらせました" },
@@ -96,7 +96,7 @@ local CASES = {
 	-- Cycle 104
 	{ "sorry I was deafened for a minute, what did I miss?", "ごめんなさい、少しの間スピーカーミュートでした、何を逃しましたか？" },
 	{ "check the raid channel for the roster and gear assignments", "メンバー表と装備の割り当てのためにレイドチャンネルを確認してください" },
-	{ "is anyone streaming our progression run tonight?", "今夜誰かが私たちの攻略練習ランを配信していますか？" },
+	{ "is anyone streaming our progression run tonight?", "今夜誰か、私たちの攻略練習ランを配信しますか？" },
 	{ "I uploaded the combat log to ESO Logs, link is in discord", "ESO戦闘ログに戦闘ログをアップロードしました、リンクはDiscordにあります" },
 }
 

@@ -66,7 +66,7 @@ local CASES = {
 	{ "is everyone aware of the portal order?", "みんなはポータルの順番に気づいていますか？" },
 
 	-- Cycle 80
-	{ "welcome aboard! feel free to ask in guild chat if you need anything", "ようこそ！もしあなたに何かが必要だったら、気軽にギルドチャットで聞きます" },
+	{ "welcome aboard! feel free to ask in guild chat if you need anything", "ようこそ！もしあなたに何かが必要だったら、気軽にギルドチャットで聞いてください" },
 	{ "we need one fill-in dps for our vSE core group tonight", "今夜vSE固定グループのために補充DPS1人が必要です" },
 	{ "members who are inactive for over 30 days may be removed", "30日以上非アクティブなメンバーは削除されるかもしれません" },
 	{ "congrats on the promotion to raid lead!", "レイドリーダーへの昇格おめでとう！" },
